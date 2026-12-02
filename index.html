@@ -66,7 +66,7 @@ const NAMES={AAN:'Al Ain',AHB:'Abha',AJF:'Al Jouf',AQI:'Qaisumah',ARN:'Stockholm
 const DAYS=Object.keys(SCHEDULE).sort();
 const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function parts(k){const [y,m,d]=k.split('-').map(Number);const dt=new Date(Date.UTC(y,m-1,d));return{y,d,wd:WD[dt.getUTCDay()],mon:MON[m-1]}}
-function todayKey(){const n=new Date();const k=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');return DAYS.includes(k)?k:DAYS[0]}
+function todayKey(){const k=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());return k<DAYS[0]?DAYS[0]:k>DAYS[DAYS.length-1]?DAYS[DAYS.length-1]:k}
 let day=todayKey(),dir=1,mode='dep';
 const app=document.getElementById('app');
 app.innerHTML=`<div class="ns-root"><div class="ns-glow"></div><div class="ns-wrap">

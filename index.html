@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nile Air</title>
+<meta name="theme-color" content="#05070a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nile Air">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&display=swap" rel="stylesheet">
+<style>html, body, #app { margin: 0; min-height: 100%; background: #05070a; }
+.ns-root { position: relative; min-height: 100vh; overflow: hidden; background: #05070a; color: #fff; font-family: Quicksand, 'Avenir Next', 'Segoe UI', system-ui, sans-serif; font-weight: 300; }
+.ns-glow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(70% 38% at 15% 0%, rgba(30,70,110,.55), transparent 70%), radial-gradient(60% 30% at 100% 100%, rgba(50,40,110,.35), transparent 70%); }
+.ns-wrap { position: relative; max-width: 720px; margin: 0 auto; padding: 22px 16px 28px; }
+.ns-eyebrow { display: flex; gap: 14px; font-size: 11px; letter-spacing: .2em; color: #5f6b78; font-weight: 500; }
+.ns-eyebrow .ns-teal { color: #5eead4; font-weight: 700; }
+.ns-title { margin: 14px 0 14px; font-size: 44px; font-weight: 300; letter-spacing: -.01em; }
+.ns-days { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 10px; scrollbar-width: none; }
+.ns-days::-webkit-scrollbar { display: none; }
+.ns-day { flex: 0 0 auto; min-width: 52px; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 1px solid #1c2530; background: rgba(255,255,255,.03); color: #9aa5b1; border-radius: 14px; font-family: inherit; cursor: pointer; }
+.ns-day .ns-dwd { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.ns-day .ns-dnum { font-size: 20px; font-weight: 500; color: #fff; }
+.ns-day.is-on { background: #5eead4; border-color: #5eead4; color: #04201c; }
+.ns-day.is-on .ns-dnum { color: #04201c; }
+.ns-sub { margin-top: 8px; font-size: 15px; color: #6b7785; }
+.ns-rule { width: 64px; height: 2px; background: #5eead4; margin: 14px 0 6px; }
+.ns-row { display: grid; grid-template-columns: 62px 44px 1fr auto; grid-template-areas: "t c n f" "t c n r"; column-gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.07); }
+.ns-time { grid-area: t; font-size: 24px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.ns-code { grid-area: c; color: #5eead4; font-weight: 700; letter-spacing: .12em; font-size: 14px; }
+.ns-name { grid-area: n; color: #a5afba; font-size: 18px; min-width: 0; }
+.ns-fn { grid-area: f; text-align: right; font-size: 17px; font-weight: 500; white-space: nowrap; }
+.ns-reg { grid-area: r; text-align: right; font-size: 17px; color: #6f7c89; font-family: ui-monospace, Menlo, monospace; white-space: nowrap; }
+.ns-foot { margin-top: 22px; font-size: 12px; color: #3f4a56; }
+@media (min-width: 560px) {
+ .ns-row { grid-template-columns: 76px 52px 1fr 110px 90px; grid-template-areas: "t c n f r"; }
+ .ns-fn, .ns-reg { font-size: 17px; }
+}
+.ns-sub { animation: ns-fade .35s ease both; }
+.ns-day { transition: background .25s ease, color .25s ease, transform .2s ease, border-color .25s ease; }
+.ns-day:active { transform: scale(.94); }
+.ns-day.is-on { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(94,234,212,.28); }
+.ns-row { animation: ns-in-r .42s cubic-bezier(.2,.8,.2,1) both; }
+.ns-back .ns-row { animation-name: ns-in-l; }
+.ns-title { animation: none; }
+@keyframes ns-in-r { from { opacity: 0; transform: translateX(34px); filter: blur(4px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes ns-in-l { from { opacity: 0; transform: translateX(-34px); filter: blur(4px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes ns-fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ns-row, .ns-sub { animation: none; } }
+.ns-days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; overflow: visible; padding: 4px 0 10px; }
+.ns-day { min-width: 0; min-height: 56px; }
+.ns-day .ns-dnum { font-size: 19px; }
+@media (min-width: 560px) { .ns-days { grid-template-columns: repeat(8, 1fr); } }
+
+.ns-wrap{padding-top:max(22px,env(safe-area-inset-top))}</style></head>
+<body><div id="app"></div>
+<script>
+const SCHEDULE={"2026-12-01": [["03:00", "AHB", "NIA 143", "SU-BQC"], ["04:30", "ASW", "NIA 081", "SU-BQK"], ["04:50", "LXR", "NIA 073", "XU-726"], ["05:05", "LXR", "NIA 071", "SU-BQL"], ["09:25", "DMM", "NIA 231", "SU-BQM"], ["09:35", "RUH", "NIA 251", "SU-BQK"], ["09:40", "ELQ", "NIA 105", "SU-BQL"], ["09:50", "JED", "NIA 127", "SU-BQN"], ["09:55", "SAW", "NIA 191", "SU-BQO"], ["10:15", "HAS", "NIA 139", "XU-726"], ["10:20", "BGW", "NIA 155", "SU-BQR"]], "2026-12-02": [["02:55", "ELQ", "NIA 115", "SU-BQK"], ["03:15", "HAS", "NIA 123", "XU-726"], ["03:40", "AQI", "NIA 145", "SU-BQR"], ["04:30", "ASW", "NIA 081", "SU-BQN"], ["04:50", "LXR", "NIA 071", "SU-BQM"], ["05:45", "ASW", "NIA 083", "SU-BQO"], ["09:25", "DMM", "NIA 131", "SU-BQL"], ["09:35", "RUH", "NIA 251", "SU-BQM"], ["09:40", "ELQ", "NIA 105", "SU-BQK"], ["09:45", "SSH", "NIA 051", "SU-BQO"], ["09:50", "JED", "NIA 127", "SU-BQN"], ["09:55", "SAW", "NIA 191", "SU-SKB"], ["15:05", "BGY", "NIA 221", "SU-BQR"], ["16:15", "TIF", "NIA 101", "SU-BQO"]], "2026-12-03": [["02:55", "ELQ", "NIA 115", "SU-BQC"], ["03:00", "AHB", "NIA 243", "SU-BQR"], ["04:30", "ASW", "NIA 081", "SU-BQN"], ["04:50", "LXR", "NIA 071", "SU-BQL"], ["09:25", "DMM", "NIA 231", "SU-BQM"], ["09:35", "RUH", "NIA 251", "SU-BQK"], ["09:40", "ELQ", "NIA 105", "SU-BQL"], ["09:50", "JED", "NIA 127", "SU-BQN"], ["10:10", "SSH", "NIA 051", "SU-BQC"], ["10:15", "HAS", "NIA 139", "SU-BQO"], ["11:10", "KWI", "NIA 261", "SU-SKB"], ["14:50", "BGW", "NIA 155", "SU-BQC"], ["16:15", "TIF", "NIA 201", "SU-BQR"], ["16:25", "AJF", "NIA 119", "XU-726"], ["16:25", "TUU", "NIA 107", "SU-BQL"]], "2026-12-04": [["02:15", "AAN", "NIA 171", "SU-SKB"], ["03:00", "AHB", "NIA 143", "SU-BQM"], ["03:45", "AQI", "NIA 145", "SU-BQR"], ["04:40", "ASW", "NIA 081", "SU-BQN"], ["04:50", "LXR", "NIA 071", "SU-BQL"], ["06:00", "SSH", "NIA 051", "XU-726"], ["06:45", "BCN", "NIA 6531", "SU-BQO"], ["09:35", "RUH", "NIA 251", "SU-BQK"], ["09:40", "ELQ", "NIA 105", "SU-BQL"], ["09:50", "JED", "NIA 127", "SU-BQN"], ["09:55", "SAW", "NIA 191", "XU-726"], ["10:40", "DMM", "NIA 131", "SU-BQC"], ["11:55", "HRG", "NIA 061", "SU-SKB"], ["14:20", "BGY", "NIA 221", "SU-BQR"], ["16:25", "TUU", "NIA 107", "SU-BQN"]], "2026-12-05": [["03:00", "AHB", "NIA 243", "SU-BQK"], ["04:30", "ASW", "NIA 081", "SU-BQN"], ["04:55", "LXR", "NIA 073", "SU-BQC"], ["05:20", "LXR", "NIA 071", "SU-BQL"], ["06:30", "MAD", "NIA 6613", "SU-BQR"], ["06:45", "MAD", "NIA 6631", "SU-BQO"], ["09:35", "DMM", "NIA 231", "SU-BQN"], ["09:35", "RUH", "NIA 251", "SU-BQC"], ["09:40", "ELQ", "NIA 105", "SU-BQL"], ["09:55", "SAW", "NIA 191", "SU-BQM"], ["10:00", "SSH", "NIA 051", "XU-726"], ["11:10", "KWI", "NIA 261", "SU-BQK"], ["14:30", "JED", "NIA 127", "XU-726"], ["16:15", "TIF", "NIA 201", "SU-BQM"], ["16:25", "TUU", "NIA 107", "SU-BQL"], ["17:20", "HAS", "NIA 139", "SU-BQC"], ["17:40", "AJF", "NIA 109", "SU-BQN"]], "2026-12-06": [["01:55", "ARN", "NIA 211", "SU-BQR"], ["02:55", "ELQ", "NIA 115", "SU-BQO"], ["04:20", "ASW", "NIA 083", "XU-726"], ["04:30", "ASW", "NIA 081", "SU-BQN"], ["05:25", "LXR", "NIA 071", "SU-BQL"], ["09:35", "DMM", "NIA 331", "SU-BQM"], ["09:35", "RUH", "NIA 251", "SU-BQK"], ["09:40", "ELQ", "NIA 105", "SU-BQL"], ["09:50", "JED", "NIA 127", "SU-BQN"], ["09:55", "SAW", "NIA 191", "SU-BQO"], ["10:15", "SSH", "NIA 051", "XU-726"], ["15:05", "BGY", "NIA 221", "SU-BQR"]], "2026-12-07": [["03:00", "AHB", "NIA 143", "SU-BQC"], ["04:20", "ASW", "NIA 083", "SU-BQM"], ["04:30", "ASW", "NIA 081", "SU-BQN"], ["04:35", "LXR", "NIA 073", "SU-BQL"], ["05:20", "LXR", "NIA 071", "SU-SKB"], ["05:30", "BCN", "NIA 6131", "SU-BQR"], ["09:35", "RUH", "NIA 251", "SU-BQM"], ["09:40", "ELQ", "NIA 105", "SU-BQL"], ["09:50", "JED", "NIA 127", "SU-BQN"], ["09:55", "SAW", "NIA 191", "SU-BQO"], ["10:00", "SSH", "NIA 051", "SU-SKB"], ["10:30", "DMM", "NIA 131", "SU-BQC"], ["16:15", "TIF", "NIA 101", "SU-BQL"], ["16:25", "AJF", "NIA 109", "SU-BQK"], ["16:25", "TUU", "NIA 107", "SU-BQO"]], "2026-12-08": [["03:00", "AHB", "NIA 143", "SU-BQO"], ["04:15", "ASW", "NIA 083", "SU-BQC"], ["04:30", "ASW", "NIA 081", "SU-BQN"], ["05:05", "LXR", "NIA 071", "SU-BQL"], ["09:25", "DMM", "NIA 231", "SU-BQM"], ["09:35", "RUH", "NIA 251", "SU-BQR"], ["09:40", "ELQ", "NIA 105", "SU-BQL"], ["09:50", "JED", "NIA 127", "SU-BQN"], ["10:15", "HAS", "NIA 139", "SU-BQC"], ["10:20", "BGW", "NIA 155", "SU-BQO"]], "2026-12-09": [["02:55", "ELQ", "NIA 115", "XU-726"], ["03:15", "RAE", "NIA 123", "SU-BQC"], ["03:40", "AQI", "NIA 145", "SU-BQK"], ["04:30", "ASW", "NIA 081", "SU-BQN"], ["04:50", "LXR", "NIA 071", "SU-BQL"], ["09:25", "DMM", "NIA 131", "SU-BQC"], ["09:35", "RUH", "NIA 251", "SU-BQM"], ["09:40", "ELQ", "NIA 105", "SU-BQL"], ["09:45", "SSH", "NIA 051", "XU-726"], ["09:50", "JED", "NIA 127", "SU-BQN"], ["09:55", "SAW", "NIA 191", "SU-BQO"], ["15:05", "BGY", "NIA 221", "SU-BQR"], ["16:15", "TIF", "NIA 101", "SU-BQL"]], "2026-12-10": [["02:55", "ELQ", "NIA 115", "SU-BQO"], ["03:00", "AHB", "NIA 243", "SU-BQC"], ["04:30", "ASW", "NIA 081", "SU-BQN"], ["04:45", "ASW", "NIA 083", "SU-BQR"], ["04:50", "LXR", "NIA 071", "SU-BQL"], ["05:30", "LXR", "NIA 073", "SU-SKB"], ["09:25", "DMM", "NIA 231", "SU-BQK"], ["09:25", "RUH", "NIA 251", "SU-BQO"], ["09:40", "ELQ", "NIA 105", "SU-BQL"], ["09:50", "JED", "NIA 127", "SU-BQN"], ["09:55", "SAW", "NIA 191", "SU-BQR"], ["10:15", "HAS", "NIA 139", "XU-726"], ["10:35", "SSH", "NIA 051", "SU-BQC"], ["11:10", "KWI", "NIA 261", "SU-SKB"], ["14:50", "BGW", "NIA 155", "SU-BQC"], ["16:15", "TIF", "NIA 201", "SU-BQR"], ["16:25", "AJF", "NIA 119", "SU-BQM"], ["16:25", "TUU", "NIA 107", "SU-BQL"]], "2026-12-11": [["02:15", "AAN", "NIA 171", "SU-SKB"], ["03:00", "AHB", "NIA 143", "SU-BQK"], ["03:45", "AQI", "NIA 145", "SU-BQC"], ["04:40", "ASW", "NIA 081", "SU-BQN"], ["04:50", "LXR", "NIA 071", "SU-BQL"], ["06:00", "SSH", "NIA 051", "XU-726"], ["06:45", "BCN", "NIA 6531", "SU-BQR"], ["09:00", "ASW", "NIA 083", "SU-BQO"], ["09:35", "RUH", "NIA 251", "SU-BQM"], ["09:40", "ELQ", "NIA 105", "SU-BQL"], ["09:50", "JED", "NIA 127", "SU-BQN"], ["10:00", "SAW", "NIA 191", "XU-726"], ["10:30", "DMM", "NIA 131", "SU-BQK"], ["11:55", "HRG", "NIA 061", "SU-SKB"], ["14:20", "BGY", "NIA 221", "SU-BQO"], ["16:25", "TUU", "NIA 107", "SU-BQN"]], "2026-12-12": [["03:00", "AHB", "NIA 243", "SU-BQK"], ["04:30", "ASW", "NIA 081", "SU-BQN"], ["04:55", "LXR", "NIA 073", "SU-BQC"], ["05:20", "LXR", "NIA 071", "SU-BQL"], ["06:45", "MAD", "NIA 6631", "SU-BQO"], ["09:25", "DMM", "NIA 231", "SU-BQC"], ["09:35", "RUH", "NIA 251", "SU-BQL"], ["09:40", "ELQ", "NIA 105", "SU-BQN"], ["09:55", "SAW", "NIA 191", "SU-BQM"], ["10:00", "SSH", "NIA 051", "XU-726"], ["11:10", "KWI", "NIA 261", "SU-BQK"], ["14:30", "JED", "NIA 127", "XU-726"], ["16:15", "TIF", "NIA 201", "SU-BQN"], ["16:25", "TUU", "NIA 107", "SU-BQM"], ["17:30", "AJF", "NIA 109", "SU-BQC"], ["18:50", "HAS", "NIA 139", "SU-BQL"]], "2026-12-13": [["01:55", "ARN", "NIA 211", "SU-BQR"], ["02:55", "ELQ", "NIA 115", "SU-BQC"], ["04:30", "ASW", "NIA 081", "SU-BQN"], ["05:25", "LXR", "NIA 071", "SU-BQL"], ["09:25", "DMM", "NIA 331", "SU-BQM"], ["09:35", "RUH", "NIA 251", "SU-BQK"], ["09:40", "ELQ", "NIA 105", "SU-BQL"], ["09:50", "JED", "NIA 127", "SU-BQN"], ["09:55", "SAW", "NIA 191", "SU-BQO"], ["10:15", "SSH", "NIA 051", "SU-BQC"], ["15:05", "BGY", "NIA 221", "SU-BQR"]], "2026-12-14": [["03:00", "AHB", "NIA 143", "SU-BQM"], ["04:30", "ASW", "NIA 081", "SU-BQN"], ["04:35", "LXR", "NIA 073", "SU-BQL"], ["05:20", "LXR", "NIA 071", "SU-BQK"], ["05:30", "BCN", "NIA 6131", "SU-BQO"], ["07:45", "ASW", "NIA 083", "SU-SKB"], ["09:25", "DMM", "NIA 131", "SU-BQC"], ["09:35", "RUH", "NIA 251", "SU-BQK"], ["09:40", "ELQ", "NIA 105", "SU-BQL"], ["09:50", "JED", "NIA 127", "SU-BQN"], ["09:55", "SAW", "NIA 191", "SU-BQR"], ["10:30", "SSH", "NIA 051", "SU-BQM"], ["16:15", "TIF", "NIA 101", "SU-BQR"], ["16:25", "AJF", "NIA 109", "SU-BQM"], ["16:25", "TUU", "NIA 107", "SU-BQL"]], "2026-12-15": [["00:40", "AAN", "NIA 171", "XU-726"], ["03:00", "AHB", "NIA 143", "SU-BQO"], ["04:15", "ASW", "NIA 083", "SU-SKB"], ["04:30", "ASW", "NIA 081", "SU-BQN"], ["05:05", "LXR", "NIA 071", "SU-BQL"], ["09:25", "DMM", "NIA 231", "SU-BQC"], ["09:35", "RUH", "NIA 251", "SU-BQR"], ["09:40", "ELQ", "NIA 105", "SU-BQL"], ["09:50", "JED", "NIA 127", "SU-BQN"], ["10:15", "HAS", "NIA 139", "SU-BQK"], ["10:20", "BGW", "NIA 155", "SU-BQM"]]};
+const NAMES={AAN:'Al Ain',AHB:'Abha',AJF:'Al Jouf',AQI:'Qaisumah',ARN:'Stockholm Arlanda',ASW:'Aswan',BCN:'Barcelona',BGW:'Baghdad',BGY:'Milan Bergamo',DMM:'Dammam',ELQ:'Qassim',HAS:"Ha'il",HRG:'Hurghada',JED:'Jeddah',KWI:'Kuwait',LXR:'Luxor',MAD:'Madrid',RAE:'Arar',RUH:'Riyadh',SAW:'Istanbul Sabiha',SSH:'Sharm El Sheikh',TIF:'Taif',TUU:'Tabuk'};
+const DAYS=Object.keys(SCHEDULE).sort();
+const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function parts(k){const [y,m,d]=k.split('-').map(Number);const dt=new Date(Date.UTC(y,m-1,d));return{y,d,wd:WD[dt.getUTCDay()],mon:MON[m-1]}}
+function todayKey(){const n=new Date();const k=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');return DAYS.includes(k)?k:DAYS[0]}
+let day=todayKey(),dir=1;
+const app=document.getElementById('app');
+app.innerHTML=`<div class="ns-root"><div class="ns-glow"></div><div class="ns-wrap">
+<div class="ns-eyebrow"><span class="ns-teal">NILE AIR</span><span>CAIRO INTERNATIONAL</span></div>
+<h1 class="ns-title">Departures</h1><div class="ns-days" id="days"></div>
+<div class="ns-sub" id="sub"></div><div class="ns-rule"></div><div id="list"></div>
+<div class="ns-foot">Cairo (CAI) departures only · Nile Air V.04, 1-15 Dec</div></div></div>`;
+const daysEl=document.getElementById('days');
+DAYS.forEach(k=>{const q=parts(k);const b=document.createElement('button');b.type='button';b.className='ns-day';b.dataset.k=k;
+b.innerHTML=`<span class="ns-dwd">${q.wd}</span><span class="ns-dnum">${q.d}</span>`;
+b.onclick=()=>{if(k===day)return;dir=k>day?1:-1;day=k;render()};daysEl.appendChild(b)});
+function render(){
+ daysEl.querySelectorAll('.ns-day').forEach(b=>b.classList.toggle('is-on',b.dataset.k===day));
+ const p=parts(day),f=SCHEDULE[day];
+ const sub=document.getElementById('sub');sub.textContent=`${p.wd} ${String(p.d).padStart(2,'0')} ${p.mon} ${p.y} · ${f.length} flights · all times UTC`;
+ sub.style.animation='none';sub.offsetWidth;sub.style.animation='';
+ const list=document.getElementById('list');
+ list.className='ns-list '+(dir>0?'ns-fwd':'ns-back');
+ list.innerHTML=f.map((r,i)=>`<div class="ns-row" style="animation-delay:${Math.min(i*28,420)}ms"><span class="ns-time">${r[0]}</span><span class="ns-code">${r[1]}</span><span class="ns-name">${NAMES[r[1]]||r[1]}</span><span class="ns-fn">${r[2]}</span><span class="ns-reg">${r[3]}</span></div>`).join('');
+}
+render();
+</script></body></html>

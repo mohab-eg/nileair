@@ -59,15 +59,34 @@ html, body, #app { margin: 0; min-height: 100%; background-color: #05070a; }
 .ns-day .ns-dnum { font-size: 19px; }
 @media (min-width: 560px) { .ns-days { grid-template-columns: repeat(8, 1fr); } }
 
-.ns-tabs{display:flex;gap:0;margin:2px 0 0;border:1px solid #1c2530;border-radius:14px;padding:3px;background:rgba(255,255,255,.03)}
-.ns-tab{flex:1;min-height:44px;border:0;border-radius:11px;background:transparent;color:#9aa5b1;font-family:inherit;font-weight:500;font-size:15px;letter-spacing:.06em;cursor:pointer;transition:background .25s ease,color .25s ease}
-.ns-tab.is-on{background:#5eead4;color:#04201c}
+.ns-eyebrow{align-items:center}
+.ns-burger{margin-left:auto;width:40px;height:40px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:5px;border:0;background:transparent;cursor:pointer;padding:0}
+.ns-burger i{display:block;height:2px;border-radius:2px;background:#5eead4;transition:width .3s cubic-bezier(.22,1.2,.36,1),background .3s}
+.ns-burger i:nth-child(1){width:20px}
+.ns-burger i:nth-child(2){width:14px}
+.ns-burger i:nth-child(3){width:20px}
+.ns-burger:hover i{width:20px}
+.ns-menu{position:absolute;top:56px;right:16px;min-width:186px;padding:6px;border:1px solid #1c2530;border-radius:16px;background:#0b1418;box-shadow:0 18px 44px rgba(0,0,0,.55);opacity:0;transform:translateY(-8px) scale(.96);transform-origin:top right;pointer-events:none;transition:opacity .22s ease,transform .28s cubic-bezier(.22,1.2,.36,1);z-index:20}
+.ns-menu.is-open{opacity:1;transform:none;pointer-events:auto}
+.ns-scrim{position:fixed;inset:0;background:rgba(3,7,9,.5);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .24s ease;z-index:15}
+body.menu-open .ns-scrim{opacity:1}
+.ns-mi{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:0 12px;border:0;border-radius:12px;background:transparent;color:#e6eef0;font-family:inherit;font-size:15px;font-weight:500;letter-spacing:.04em;cursor:pointer;text-align:left}
+.ns-mi:hover{background:rgba(94,234,212,.1);color:#5eead4}
+.ns-mi svg{width:17px;height:17px;stroke:#5eead4;fill:none;stroke-width:1.8}
+.ns-seg{position:relative;display:flex;margin:14px 0 0;padding:4px;border:1px solid #1c2530;border-radius:999px;background:rgba(255,255,255,.03);overflow:hidden}
+.ns-seg-ind{position:absolute;top:4px;left:4px;bottom:4px;width:calc(50% - 4px);border-radius:999px;background:#5eead4;box-shadow:0 8px 22px rgba(94,234,212,.28);transform:translateX(0);transition:transform .46s cubic-bezier(.22,1.28,.36,1)}
+.ns-seg-ind.glide{animation:nsStretch .46s cubic-bezier(.22,1.1,.36,1)}
+@keyframes nsStretch{0%{width:calc(50% - 4px)}42%{width:calc(54% - 4px)}100%{width:calc(50% - 4px)}}
+.ns-segbtn{position:relative;z-index:1;flex:1;min-height:44px;border:0;border-radius:999px;background:transparent;color:#9aa5b1;font-family:inherit;font-weight:600;font-size:14px;letter-spacing:.08em;cursor:pointer;transition:color .3s ease}
+.ns-segbtn.is-on{color:#04201c}
+.ns-backrow{display:flex;margin:14px 0 0}
+.ns-back{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px 0 10px;border:1px solid #1c2530;border-radius:999px;background:rgba(255,255,255,.03);color:#9aa5b1;font-family:inherit;font-size:13px;letter-spacing:.08em;cursor:pointer}
+.ns-back b{font-size:17px;line-height:1;color:#5eead4}
 .ns-months{display:flex;gap:8px;margin:14px 0 0;overflow-x:auto;scrollbar-width:none}
 .ns-months::-webkit-scrollbar{display:none}
 .ns-mon{flex:0 0 auto;min-height:40px;padding:0 16px;border:1px solid #1c2530;border-radius:20px;background:rgba(255,255,255,.03);color:#9aa5b1;font-family:inherit;font-weight:500;font-size:14px;letter-spacing:.06em;cursor:pointer;transition:background .25s ease,color .25s ease,border-color .25s ease}
 .ns-mon.is-on{border-color:#5eead4;color:#5eead4;background:rgba(94,234,212,.08)}
 .ns-title{margin-top:10px}
-.ns-tab{font-size:14px;padding:0 4px}
 .ns-per{margin:22px 0 4px;font-size:15px;letter-spacing:.12em;color:#5eead4;font-weight:700;text-transform:uppercase}
 .ns-ver{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.07)}
 .ns-vh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -94,8 +113,8 @@ function todayKey(){const k=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Ca
 let day=todayKey(),dir=1,mode='dep';
 const app=document.getElementById('app');
 app.innerHTML=`<div class="ns-root"><div class="ns-glow"></div><div class="ns-wrap">
-<div class="ns-eyebrow"><span class="ns-teal">NILE AIR</span><span>CAIRO INTERNATIONAL</span></div>
-<div class="ns-tabs" role="tablist"><button type="button" class="ns-tab is-on" data-m="dep" role="tab">Departures</button><button type="button" class="ns-tab" data-m="arr" role="tab">Arrivals</button><button type="button" class="ns-tab" data-m="hist" role="tab">History</button></div>
+<div class="ns-eyebrow"><span class="ns-teal">NILE AIR</span><span>CAIRO INTERNATIONAL</span><button class="ns-burger" id="burger" type="button" aria-label="Menu"><i></i><i></i><i></i></button></div><div class="ns-menu" id="menu"><button class="ns-mi" id="mihist" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History</button></div><div class="ns-scrim" id="scrim"></div>
+<div class="ns-seg" id="seg" role="tablist"><span class="ns-seg-ind" id="segind"></span><button type="button" class="ns-segbtn is-on" data-m="dep" role="tab">Departures</button><button type="button" class="ns-segbtn" data-m="arr" role="tab">Arrivals</button></div><div class="ns-backrow" id="backrow" style="display:none"><button class="ns-back" id="backbtn" type="button"><b>&#8249;</b>Back</button></div>
 <div class="ns-months" id="months"></div>
 <h1 class="ns-title" id="ttl">Departures</h1><div class="ns-days" id="days"></div>
 <div class="ns-sub" id="sub"></div><div class="ns-rule"></div><div id="list"></div>
@@ -117,20 +136,35 @@ function render(){
  document.querySelector('.ns-rule').style.display=H?'none':'';
  document.getElementById('list').style.display=H?'none':'';
  document.getElementById('hist').style.display=H?'':'none';
- if(H){document.getElementById('ttl').textContent='History';document.getElementById('foot').textContent='Every Nile Air schedule version received, newest first';document.querySelectorAll('.ns-tab').forEach(b=>b.classList.toggle('is-on',b.dataset.m===mode));renderHist();return}
+ if(H){document.getElementById('ttl').textContent='History';document.getElementById('foot').textContent='Every Nile Air schedule version received, newest first';document.querySelectorAll('.ns-segbtn').forEach(b=>b.classList.toggle('is-on',b.dataset.m===mode));renderHist();return}
  if(!daysEl.firstChild||daysEl.firstChild.dataset.k.slice(0,7)!==day.slice(0,7))buildDays();
  monthsEl.querySelectorAll('.ns-mon').forEach(b=>b.classList.toggle('is-on',b.dataset.m===day.slice(0,7)));
  daysEl.querySelectorAll('.ns-day').forEach(b=>b.classList.toggle('is-on',b.dataset.k===day));
  const p=parts(day),f=(mode==='dep'?SCHEDULE:ARRIVALS)[day]||[];
  document.getElementById('ttl').textContent=mode==='dep'?'Departures':'Arrivals';
  document.getElementById('foot').textContent='Cairo (CAI) '+(mode==='dep'?'departures':'arrivals')+' only · Nile Air '+(VER[day.slice(0,7)]||'');
- document.querySelectorAll('.ns-tab').forEach(b=>b.classList.toggle('is-on',b.dataset.m===mode));
+ document.querySelectorAll('.ns-segbtn').forEach(b=>b.classList.toggle('is-on',b.dataset.m===mode));
  const sub=document.getElementById('sub');sub.textContent=`${p.wd} ${String(p.d).padStart(2,'0')} ${p.mon} ${p.y} · ${f.length} flight${f.length===1?'':'s'} · all times UTC`;
  sub.style.animation='none';sub.offsetWidth;sub.style.animation='';
  const list=document.getElementById('list');
  list.className='ns-list '+(dir>0?'ns-fwd':'ns-back');
  list.innerHTML=f.map((r,i)=>`<div class="ns-row" style="animation-delay:${Math.min(i*28,420)}ms"><span class="ns-time">${r[0]}</span><span class="ns-code">${r[1]}</span><span class="ns-name">${NAMES[r[1]]||r[1]}</span><span class="ns-fn">${r[2]}</span><span class="ns-reg">${r[3]}</span></div>`).join('');
 }
-document.querySelectorAll('.ns-tab').forEach(b=>b.onclick=()=>{if(b.dataset.m===mode)return;mode=b.dataset.m;dir=1;render()});
-render();
+function syncSeg(){
+  const btns=[...document.querySelectorAll('.ns-segbtn')];
+  const i=btns.findIndex(b=>b.dataset.m===mode);
+  const ind=document.getElementById('segind');
+  btns.forEach(b=>b.classList.toggle('is-on',b.dataset.m===mode));
+  ind.style.transform='translateX('+(i<0?0:i*100)+'%)';
+  ind.classList.remove('glide');void ind.offsetWidth;ind.classList.add('glide');
+  document.getElementById('backrow').style.display=(mode==='hist')?'flex':'none';
+  document.getElementById('seg').style.display=(mode==='hist')?'none':'flex';
+}
+document.querySelectorAll('.ns-segbtn').forEach(b=>b.onclick=()=>{if(b.dataset.m===mode)return;mode=b.dataset.m;dir=1;render();syncSeg()});
+const menu=document.getElementById('menu');
+document.getElementById('burger').onclick=e=>{e.stopPropagation();menu.classList.toggle('is-open');document.body.classList.toggle('menu-open',menu.classList.contains('is-open'))};
+document.getElementById('mihist').onclick=()=>{menu.classList.remove('is-open');document.body.classList.remove('menu-open');mode='hist';render();syncSeg()};
+document.getElementById('backbtn').onclick=()=>{mode='dep';render();syncSeg()};
+document.addEventListener('click',e=>{if(!menu.contains(e.target)){menu.classList.remove('is-open');document.body.classList.remove('menu-open')}});
+render();syncSeg();
 </script></body></html>

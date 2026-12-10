@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nile Air - Flight Search</title>
+<meta name="theme-color" content="#05070a">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Flight Search">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&family=Noto+Kufi+Arabic:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#05070a;color:#fff;-webkit-font-smoothing:antialiased}
+body{font-family:Quicksand,'Noto Kufi Arabic','Avenir Next','Segoe UI',system-ui,sans-serif;font-weight:300;min-height:100vh}
+html[dir=rtl] body{letter-spacing:0}
+html[dir=rtl] *{letter-spacing:0!important}
+.bg{position:fixed;inset:0;pointer-events:none;background:
+ radial-gradient(70% 40% at 12% 0%,rgba(30,80,120,.5),transparent 70%),
+ radial-gradient(55% 32% at 100% 6%,rgba(60,45,130,.32),transparent 72%),
+ radial-gradient(80% 40% at 50% 108%,rgba(20,60,80,.28),transparent 70%)}
+.wrap{position:relative;max-width:520px;margin:0 auto;padding:26px 18px 34px}
+.eyebrow{display:flex;align-items:center;gap:11px;font-size:10.5px;letter-spacing:.22em;color:#5f6b78;font-weight:600;position:relative}
+.eyebrow .t{color:#5eead4;font-weight:700}
+.lang{margin-inline-start:auto;border:1px solid #1c2530;background:rgba(255,255,255,.03);color:#cfd7df;
+ font-family:inherit;font-size:12px;font-weight:500;letter-spacing:.06em;padding:6px 11px;border-radius:9px;cursor:pointer}
+.lang:hover{border-color:rgba(94,234,212,.45);color:#5eead4}
+.burger{width:40px;height:40px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:5px;border:0;background:transparent;cursor:pointer;padding:0}
+html[dir=rtl] .burger{align-items:flex-start}
+.burger i{display:block;height:2px;border-radius:2px;background:#5eead4;transition:width .3s cubic-bezier(.22,1.2,.36,1)}
+.burger i:nth-child(1){width:20px}
+.burger i:nth-child(2){width:14px}
+.burger i:nth-child(3){width:20px}
+.burger:hover i{width:20px}
+.menu{position:absolute;top:44px;inset-inline-end:0;min-width:212px;padding:6px;border:1px solid #1c2530;border-radius:16px;
+ background:#0b1418;box-shadow:0 18px 44px rgba(0,0,0,.55);opacity:0;transform:translateY(-8px) scale(.96);
+ transform-origin:top right;pointer-events:none;transition:opacity .22s ease,transform .28s cubic-bezier(.22,1.2,.36,1);z-index:20}
+html[dir=rtl] .menu{transform-origin:top left}
+.menu.is-open{opacity:1;transform:none;pointer-events:auto}
+.mi{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:0 14px;border:0;border-radius:12px;
+ background:transparent;color:#e6eef0;font-family:inherit;font-size:18px;font-weight:500;letter-spacing:.03em;cursor:pointer;text-align:start}
+.mi:hover{background:rgba(94,234,212,.1);color:#5eead4}
+.mi svg{width:20px;height:20px;stroke:#5eead4;fill:none;stroke-width:1.8;flex:0 0 auto}
+.mi.cur{color:#5eead4}
+h1{margin:16px 0 2px;font-size:30px;font-weight:300;letter-spacing:-.01em}
+h1 b{font-weight:500}
+.hint{font-size:14px;color:#6b7785}
+.field{margin-top:18px;position:relative}
+.field svg{position:absolute;inset-inline-start:18px;top:50%;transform:translateY(-50%);width:19px;height:19px;stroke:#5eead4;fill:none;stroke-width:2;stroke-linecap:round}
+#q{width:100%;height:60px;padding-block:0;padding-inline:50px 18px;border-radius:18px;border:1px solid rgba(255,255,255,.10);
+ background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));
+ color:#fff;font-family:inherit;font-size:21px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;
+ outline:none;transition:border-color .2s,box-shadow .2s;caret-color:#5eead4;direction:ltr}
+#q::placeholder{color:#4a5561;font-weight:400;letter-spacing:.06em}
+#q:focus{border-color:rgba(94,234,212,.55);box-shadow:0 0 0 4px rgba(94,234,212,.09)}
+.days{margin:18px -18px 0;padding:2px 18px 4px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;
+ -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);
+ mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%)}
+.days::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;width:54px;padding:9px 0 8px;border-radius:15px;border:1px solid rgba(255,255,255,.08);
+ background:rgba(255,255,255,.03);color:#98a3af;font-family:inherit;font-size:10px;font-weight:600;letter-spacing:.14em;
+ text-align:center;cursor:pointer;transition:all .18s}
+.chip b{display:block;font-size:19px;font-weight:500;letter-spacing:0;color:#e8edf2;margin-top:3px;font-variant-numeric:tabular-nums}
+.chip.on{background:#5eead4;border-color:#5eead4;color:#03262a}
+.chip.on b{color:#03262a}
+.card{margin-top:22px;border-radius:26px;border:1px solid rgba(255,255,255,.09);
+ background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+ padding:20px 18px 8px;box-shadow:0 20px 50px -30px rgba(94,234,212,.35)}
+.key{font-size:28px;font-weight:400;letter-spacing:.01em;font-variant-numeric:tabular-nums;line-height:1.15;direction:ltr;text-align:left}
+html[dir=rtl] .key{text-align:right}
+.key .p{color:#3f8f88}
+.reg{margin-top:6px;font-family:ui-monospace,Menlo,monospace;font-size:16px;color:#5eead4;letter-spacing:.02em;direction:ltr}
+html[dir=rtl] .reg{text-align:right}
+.leg{display:grid;grid-template-columns:auto 1fr auto;column-gap:12px;align-items:center;padding:14px 0;border-top:1px solid rgba(255,255,255,.07)}
+.leg:first-of-type{margin-top:14px}
+.tag{font-size:9.5px;font-weight:700;letter-spacing:.16em;color:#5eead4;border:1px solid rgba(94,234,212,.35);border-radius:7px;padding:4px 7px;text-align:center;min-width:38px}
+.tag.o{color:#9aa6b2;border-color:rgba(255,255,255,.16)}
+.l1{font-size:16px;font-weight:500;white-space:nowrap}
+.l1 span{color:#5eead4;font-weight:700;letter-spacing:.1em;font-size:13px;margin-inline-start:7px}
+.l2{font-size:12.5px;color:#7b8794;margin-top:3px;letter-spacing:.02em}
+.tm{text-align:end;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap;color:#e8edf2;direction:ltr}
+.tm i{color:#6f7c89;font-style:normal}
+.tm em{display:block;font-size:11px;color:#5f6b78;font-style:normal;margin-top:3px;letter-spacing:.04em}
+.empty{margin-top:22px;padding:26px 18px;border-radius:22px;border:1px dashed rgba(255,255,255,.13);text-align:center;color:#6b7785;font-size:14px}
+.empty b{display:block;color:#cfd7df;font-weight:500;font-size:16px;margin-bottom:6px}
+.empty .sub{margin-top:12px;font-size:13px;color:#6b7785}
+.empty a{color:#5eead4;text-decoration:none}
+.dpills{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.dpill{background:rgba(94,234,212,.08);border:1px solid rgba(94,234,212,.28);border-radius:12px;padding:8px 12px 9px;color:#cfd7df;font:inherit;font-size:13px;line-height:1.2;cursor:pointer;text-align:center}
+.dpill span{display:block;font-size:9.5px;letter-spacing:.14em;color:#5eead4;font-weight:700}
+.dpill b{display:block;font-size:16px;font-weight:500;margin:3px 0 0;font-variant-numeric:tabular-nums}
+.foot{margin-top:22px;font-size:11px;color:#4f5a66;letter-spacing:.06em;text-align:center}
+.scrim{position:fixed;inset:0;background:rgba(3,7,9,.45);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .24s ease;z-index:15}
+body.menu-open .scrim{opacity:1}
+</style></head>
+<body><div class="bg"></div><div class="wrap">
+<div class="eyebrow">
+  <span class="t">NILE AIR</span><span id="eb">FLIGHT SEARCH</span>
+  <button class="lang" id="lang" type="button">عربي</button>
+  <button class="burger" id="burger" type="button" aria-label="Menu"><i></i><i></i><i></i></button>
+  <div class="menu" id="menu">
+    <button class="mi cur" id="misearch" type="button"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><span id="m1">Flight Search</span></button>
+    <button class="mi" id="midep" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="m2">Departures</span></button>
+  </div>
+</div>
+<h1 id="h1">Flight <b>number</b></h1>
+<div class="hint" id="hint">Type a flight number, pick the day.</div>
+<div class="field"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+<input id="q" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="NP173"></div>
+<div class="days" id="days"></div>
+<div id="out"></div>
+<div class="foot" id="foot">COM_SKD 01-15 Dec 2026 &middot; V.09 &middot; all times UTC</div>
+</div><div class="scrim" id="scrim"></div>
+<script>
+const DATA={"2026-12-01":[["071","CAI","05:05","06:15","LXR","SU-BQL"],["143","CAI","03:00","05:40","AHB","SU-BQC"],["081","CAI","04:30","06:00","ASW","SU-BQK"],["073","CAI","04:50","06:00","LXR","XU-726"],["072","LXR","07:15","08:30","CAI","SU-BQL"],["144","AHB","06:40","09:40","CAI","SU-BQC"],["082","ASW","07:00","08:35","CAI","SU-BQK"],["074","LXR","07:00","08:15","CAI","XU-726"],["105","CAI","09:40","11:45","ELQ","SU-BQL"],["127","CAI","09:50","12:00","JED","SU-BQN"],["231","CAI","09:25","12:10","DMM","SU-BQM"],["155","CAI","10:20","12:30","BGW","SU-BQR"],["191","CAI","09:55","12:05","SAW","SU-BQO"],["251","CAI","09:35","12:10","RUH","SU-BQK"],["139","CAI","10:15","12:00","HAS","XU-726"],["106","ELQ","12:45","15:10","CAI","SU-BQL"],["128","JED","13:00","15:20","CAI","SU-BQN"],["232","DMM","13:10","16:30","CAI","SU-BQM"],["156","BGW","13:30","16:10","CAI","SU-BQR"],["192","SAW","13:05","15:20","CAI","SU-BQO"],["252","RUH","13:10","16:20","CAI","SU-BQK"],["140","HAS","13:00","15:10","CAI","XU-726"]],"2026-12-02":[["173","CAI","00:25","03:45","SHJ","SU-SKB"],["081","CAI","04:30","06:00","ASW","SU-BQN"],["071","CAI","04:50","06:00","LXR","SU-BQM"],["145","CAI","03:40","05:55","AQI","SU-BQR"],["083","CAI","05:45","07:15","ASW","SU-BQO"],["115","CAI","02:55","05:00","ELQ","SU-BQK"],["174","SHJ","04:45","09:05","CAI","SU-SKB"],["123","CAI","03:15","05:00","HAS","XU-726"],["082","ASW","07:00","08:35","CAI","SU-BQN"],["072","LXR","07:00","08:15","CAI","SU-BQM"],["146","AQI","07:00","09:40","CAI","SU-BQR"],["084","ASW","08:15","09:50","CAI","SU-BQO"],["116","ELQ","06:00","08:25","CAI","SU-BQK"],["123A","HAS","06:00","06:50","RAE","XU-726"],["131","CAI","09:25","12:10","DMM","SU-BQL"],["127","CAI","09:50","12:00","JED","SU-BQN"],["251","CAI","09:35","12:10","RUH","SU-BQM"],["051","CAI","09:45","10:45","SSH","SU-BQO"],["105","CAI","09:40","11:45","ELQ","SU-BQK"],["191","CAI","09:55","12:05","SAW","SU-SKB"],["124","RAE","07:50","10:35","CAI","XU-726"],["132","DMM","13:10","16:30","CAI","SU-BQL"],["128","JED","13:00","15:20","CAI","SU-BQN"],["252","RUH","13:10","16:20","CAI","SU-BQM"],["052","SSH","11:45","12:55","CAI","SU-BQO"],["106","ELQ","12:45","15:10","CAI","SU-BQK"],["192","SAW","13:05","15:20","CAI","SU-SKB"],["221","CAI","15:05","19:00","BGY","SU-BQR"],["101","CAI","16:15","18:30","TIF","SU-BQO"],["222","BGY","20:00","23:40","CAI","SU-BQR"],["102","TIF","19:30","22:05","CAI","SU-BQO"]],"2026-12-03":[["173","CAI","00:25","03:45","SHJ","XU-726"],["071","CAI","04:50","06:00","LXR","SU-BQL"],["081","CAI","04:30","06:00","ASW","SU-BQN"],["115","CAI","02:55","05:00","ELQ","SU-BQC"],["243","CAI","03:00","05:40","AHB","SU-BQO"],["174","SHJ","04:45","09:05","CAI","XU-726"],["072","LXR","07:00","08:15","CAI","SU-BQL"],["082","ASW","07:00","08:35","CAI","SU-BQN"],["116","ELQ","06:00","08:25","CAI","SU-BQC"],["244","AHB","06:40","09:40","CAI","SU-BQO"],["105","CAI","09:40","11:45","ELQ","SU-BQL"],["127","CAI","09:50","12:00","JED","SU-BQN"],["231","CAI","09:25","12:10","DMM","SU-BQM"],["051","CAI","10:10","11:10","SSH","SU-BQC"],["139","CAI","10:40","12:25","HAS","SU-BQO"],["251","CAI","09:35","12:10","RUH","SU-BQK"],["106","ELQ","12:45","15:10","CAI","SU-BQL"],["128","JED","13:00","15:20","CAI","SU-BQN"],["232","DMM","13:10","16:30","CAI","SU-BQM"],["052","SSH","12:10","13:20","CAI","SU-BQC"],["140","HAS","13:25","15:35","CAI","SU-BQO"],["252","RUH","13:10","16:20","CAI","SU-BQK"],["261","CAI","11:10","13:40","KWI","SU-SKB"],["107","CAI","16:25","18:00","TUU","SU-BQL"],["201","CAI","16:15","18:30","TIF","SU-BQN"],["155","CAI","14:50","17:00","BGW","SU-BQC"],["262","KWI","14:40","17:50","CAI","SU-SKB"],["119","CAI","16:25","18:00","AJF","XU-726"],["108","TUU","19:00","20:25","CAI","SU-BQL"],["202","TIF","19:30","22:05","CAI","SU-BQN"],["156","BGW","18:00","20:35","CAI","SU-BQC"],["120","AJF","19:00","20:55","CAI","XU-726"]],"2026-12-04":[["071","CAI","04:50","06:00","LXR","SU-BQL"],["081","CAI","04:40","06:10","ASW","SU-BQN"],["143","CAI","03:00","05:40","AHB","SU-BQM"],["145","CAI","03:45","06:00","AQI","SU-BQC"],["171","CAI","02:15","05:35","AAN","SU-SKB"],["051","CAI","06:00","07:00","SSH","XU-726"],["072","LXR","07:00","08:15","CAI","SU-BQL"],["082","ASW","07:10","08:45","CAI","SU-BQN"],["144","AHB","06:40","09:40","CAI","SU-BQM"],["146","AQI","07:00","09:40","CAI","SU-BQC"],["6531","CAI","06:45","11:20","BCN","SU-BQO"],["172","AAN","06:35","10:50","CAI","SU-SKB"],["052","SSH","08:00","09:10","CAI","XU-726"],["105","CAI","09:40","11:45","ELQ","SU-BQL"],["127","CAI","09:50","12:00","JED","SU-BQN"],["131","CAI","10:40","13:25","DMM","SU-BQC"],["6532","BCN","12:20","17:00","ASW","SU-BQO"],["251","CAI","09:35","12:10","RUH","SU-BQK"],["061","CAI","11:55","12:55","HRG","SU-SKB"],["191","CAI","09:55","12:05","SAW","XU-726"],["106","ELQ","12:45","15:10","CAI","SU-BQL"],["128","JED","13:00","15:20","CAI","SU-BQN"],["132","DMM","14:25","17:45","CAI","SU-BQC"],["6586","ASW","18:00","19:35","CAI","SU-BQO"],["252","RUH","13:10","16:20","CAI","SU-BQK"],["7501","HRG","13:55","18:10","BUD","SU-SKB"],["192","SAW","13:05","15:20","CAI","XU-726"],["107","CAI","16:25","18:00","TUU","SU-BQN"],["221","CAI","14:20","18:15","BGY","SU-BQM"],["7502","BUD","19:10","22:55","HRG","SU-SKB"],["108","TUU","19:00","20:25","CAI","SU-BQN"],["222","BGY","19:15","22:55","CAI","SU-BQM"]],"2026-12-05":[["173","CAI","00:25","03:45","SHJ","XU-726"],["071","CAI","05:10","06:20","LXR","SU-BQL"],["081","CAI","04:30","06:00","ASW","SU-BQN"],["073","CAI","04:55","06:05","LXR","SU-BQC"],["243","CAI","03:00","05:40","AHB","SU-BQK"],["174","SHJ","04:45","09:05","CAI","XU-726"],["072","LXR","07:20","08:35","CAI","SU-BQL"],["082","ASW","07:00","08:35","CAI","SU-BQN"],["6613","CAI","06:30","11:45","MAD","SU-BQM"],["074","LXR","07:05","08:20","CAI","SU-BQC"],["6631","CAI","06:45","12:00","MAD","SU-BQO"],["244","AHB","06:40","09:40","CAI","SU-BQK"],["105","CAI","09:40","11:45","ELQ","SU-BQL"],["231","CAI","09:35","12:20","DMM","SU-BQN"],["6614","MAD","12:35","17:35","LXR","SU-BQM"],["251","CAI","09:35","12:10","RUH","SU-BQC"],["6632","MAD","12:50","17:50","LXR","SU-BQO"],["051","CAI","10:40","11:45","SSH","SU-BQK"],["191","CAI","09:55","12:05","SAW","XU-726"],["106","ELQ","12:45","15:10","CAI","SU-BQL"],["232","DMM","13:20","16:40","CAI","SU-BQN"],["078","LXR","18:25","19:30","CAI","SU-BQM"],["252","RUH","13:10","16:20","CAI","SU-BQC"],["080","LXR","18:40","19:45","CAI","SU-BQO"],["052","SSH","12:45","13:55","CAI","SU-BQK"],["192","SAW","13:05","15:20","CAI","XU-726"],["127","CAI","16:10","18:20","JED","SU-BQL"],["201","CAI","17:40","19:55","TIF","SU-BQN"],["139","CAI","17:20","19:05","HAS","SU-BQC"],["261","CAI","14:50","17:20","KWI","SU-BQK"],["107","CAI","16:25","18:00","TUU","XU-726"],["128","JED","19:20","21:40","CAI","SU-BQL"],["202","TIF","20:55","23:30","CAI","SU-BQN"],["140","HAS","20:05","22:15","CAI","SU-BQC"],["109","CAI","20:30","22:05","AJF","SU-BQO"],["262","KWI","18:20","21:30","CAI","SU-BQK"],["108","TUU","19:00","20:25","CAI","XU-726"],["110","AJF","23:05","01:00","CAI","SU-BQO"]],"2026-12-06":[["071","CAI","05:25","06:35","LXR","SU-BQL"],["081","CAI","04:30","06:00","ASW","SU-BQN"],["083","CAI","04:20","05:50","ASW","XU-726"],["072","LXR","07:35","08:50","CAI","SU-BQL"],["082","ASW","07:00","08:35","CAI","SU-BQN"],["211","CAI","01:55","07:00","ARN","SU-BQM"],["7701","HRG","03:55","08:10","LJU","SU-SKB"],["084","ASW","06:50","08:25","CAI","XU-726"],["105","CAI","09:40","11:45","ELQ","SU-BQL"],["127","CAI","09:50","12:00","JED","SU-BQN"],["212","ARN","08:00","12:55","CAI","SU-BQM"],["331","CAI","09:35","12:20","DMM","SU-BQC"],["191","CAI","09:55","12:05","SAW","SU-BQO"],["251","CAI","09:35","12:10","RUH","SU-BQK"],["7702","LJU","09:10","13:00","HRG","SU-SKB"],["051","CAI","10:15","11:15","SSH","XU-726"],["106","ELQ","12:45","15:10","CAI","SU-BQL"],["128","JED","13:00","15:20","CAI","SU-BQN"],["332","DMM","13:20","16:40","CAI","SU-BQC"],["192","SAW","13:05","15:20","CAI","SU-BQO"],["252","RUH","13:10","16:20","CAI","SU-BQK"],["7703","HRG","13:55","18:10","BUD","SU-SKB"],["052","SSH","12:15","13:25","CAI","XU-726"],["221","CAI","15:05","19:00","BGY","SU-BQM"],["7704","BUD","19:10","22:55","HRG","SU-SKB"],["222","BGY","20:00","23:40","CAI","SU-BQM"],["062","HRG","23:55","00:55","CAI","SU-SKB"]],"2026-12-07":[["173","CAI","00:25","03:45","SHJ","XU-726"],["073","CAI","04:35","05:45","LXR","SU-BQL"],["081","CAI","04:30","06:00","ASW","SU-BQN"],["083","CAI","04:20","05:50","ASW","SU-BQR"],["143","CAI","03:00","05:40","AHB","SU-BQC"],["071","CAI","05:20","06:30","LXR","SU-SKB"],["174","SHJ","04:45","09:05","CAI","XU-726"],["074","LXR","06:45","08:00","CAI","SU-BQL"],["082","ASW","07:00","08:35","CAI","SU-BQN"],["084","ASW","06:50","08:25","CAI","SU-BQR"],["144","AHB","06:40","09:40","CAI","SU-BQC"],["072","LXR","07:30","08:45","CAI","SU-SKB"],["105","CAI","09:40","11:45","ELQ","SU-BQL"],["127","CAI","09:50","12:00","JED","SU-BQN"],["191","CAI","09:55","12:05","SAW","SU-BQR"],["131","CAI","10:30","13:15","DMM","SU-BQC"],["6131","CAI","05:30","10:05","BCN","SU-BQO"],["251","CAI","09:35","12:45","ELQ","SU-BQK"],["051","CAI","10:00","11:05","SSH","SU-SKB"],["106","ELQ","12:45","15:10","CAI","SU-BQL"],["128","JED","13:00","15:20","CAI","SU-BQN"],["192","SAW","13:05","15:20","CAI","SU-BQR"],["132","DMM","14:15","17:35","CAI","SU-BQC"],["6132","BCN","11:05","15:35","LXR","SU-BQO"],["251","ELQ","13:30","14:30","RUH","SU-BQK"],["052","SSH","12:05","13:10","CAI","SU-SKB"],["107","CAI","16:25","18:00","TUU","SU-BQM"],["6176","LXR","16:35","17:50","CAI","SU-BQO"],["252","RUH","15:30","18:40","CAI","SU-BQK"],["109","CAI","16:25","18:00","AJF","XU-726"],["101","CAI","18:45","21:00","TIF","SU-BQL"],["108","TUU","19:00","20:25","CAI","SU-BQM"],["110","AJF","19:00","20:55","CAI","XU-726"],["102","TIF","22:00","00:35","CAI","SU-BQL"]],"2026-12-08":[["081","CAI","04:30","06:00","ASW","SU-BQN"],["071","CAI","05:05","06:15","LXR","SU-BQC"],["143","CAI","03:00","05:40","AHB","SU-BQO"],["082","ASW","07:00","08:35","CAI","SU-BQN"],["072","LXR","07:15","08:30","CAI","SU-BQC"],["144","AHB","06:40","09:40","CAI","SU-BQO"],["105","CAI","09:40","11:45","ELQ","SU-BQL"],["127","CAI","09:50","12:00","JED","SU-BQN"],["231","CAI","09:25","12:10","DMM","SU-BQM"],["139","CAI","10:15","12:00","HAS","SU-BQC"],["155","CAI","10:20","12:30","BGW","SU-BQO"],["251","CAI","09:35","12:10","RUH","SU-BQK"],["106","ELQ","12:45","15:10","CAI","SU-BQL"],["128","JED","13:00","15:20","CAI","SU-BQN"],["232","DMM","13:10","16:30","CAI","SU-BQM"],["140","HAS","13:00","15:10","CAI","SU-BQC"],["156","BGW","13:30","16:10","CAI","SU-BQO"],["252","RUH","13:10","16:20","CAI","SU-BQK"]],"2026-12-09":[["173","CAI","00:25","03:45","SHJ","SU-SKB"],["071","CAI","04:50","06:00","LXR","SU-BQL"],["081","CAI","04:30","06:00","ASW","SU-BQN"],["123","CAI","03:15","05:00","RAE","SU-BQC"],["145","CAI","03:45","06:00","AQI","SU-BQK"],["174","SHJ","04:45","09:05","CAI","SU-SKB"],["072","LXR","07:00","08:15","CAI","SU-BQL"],["082","ASW","07:00","08:35","CAI","SU-BQN"],["124","RAE","06:00","08:05","CAI","SU-BQC"],["146","AQI","07:00","09:40","CAI","SU-BQK"],["105","CAI","09:40","11:45","ELQ","SU-BQL"],["127","CAI","09:50","12:00","JED","SU-BQN"],["251","CAI","09:35","12:10","RUH","SU-BQM"],["131","CAI","09:25","12:10","DMM","SU-BQC"],["191","CAI","09:55","12:05","SAW","SU-BQO"],["106","ELQ","12:45","15:10","CAI","SU-BQL"],["128","JED","13:00","15:20","CAI","SU-BQN"],["252","RUH","13:10","16:20","CAI","SU-BQM"],["132","DMM","13:10","16:30","CAI","SU-BQC"],["192","SAW","13:05","15:20","CAI","SU-BQO"],["051","CAI","09:45","10:45","SSH","XU-726"],["101","CAI","16:15","18:30","TIF","SU-BQL"],["221","CAI","15:05","19:00","BGY","SU-BQR"],["052","SSH","11:45","12:55","CAI","XU-726"],["102","TIF","19:30","22:05","CAI","SU-BQL"],["222","BGY","20:00","23:40","CAI","SU-BQR"]],"2026-12-10":[["173","CAI","00:25","03:45","SHJ","XU-726"],["083","CAI","04:45","06:15","ASW","SU-BQL"],["073","CAI","05:30","06:40","LXR","SU-BQN"],["243","CAI","03:00","05:40","AHB","SU-BQC"],["174","SHJ","04:45","09:05","CAI","XU-726"],["084","ASW","07:15","08:50","CAI","SU-BQL"],["074","LXR","07:40","08:55","CAI","SU-BQN"],["244","AHB","06:40","09:40","CAI","SU-BQC"],["105","CAI","09:40","11:45","ELQ","SU-BQL"],["127","CAI","09:50","12:00","JED","SU-BQN"],["231","CAI","09:25","12:10","DMM","SU-BQM"],["051","CAI","10:35","11:40","SSH","SU-BQC"],["251","CAI","09:25","12:10","RUH","SU-BQK"],["261","CAI","11:10","13:40","KWI","SU-SKB"],["139","CAI","10:15","12:00","HAS","XU-726"],["106","ELQ","12:45","15:10","CAI","SU-BQL"],["128","JED","13:00","15:20","CAI","SU-BQN"],["232","DMM","13:10","16:30","CAI","SU-BQM"],["052","SSH","12:40","13:45","CAI","SU-BQC"],["252","RUH","13:10","15:55","CAI","SU-BQK"],["262","KWI","14:40","17:50","CAI","SU-SKB"],["140","HAS","13:00","15:10","CAI","XU-726"],["107","CAI","16:25","18:00","TUU","SU-BQL"],["201","CAI","16:15","18:30","TIF","SU-BQR"],["155","CAI","14:50","17:00","BGW","SU-BQC"],["119","CAI","16:25","18:00","AJF","SU-BQO"],["108","TUU","19:00","20:25","CAI","SU-BQL"],["202","TIF","19:30","22:05","CAI","SU-BQR"],["156","BGW","18:00","20:35","CAI","SU-BQC"],["120","AJF","19:00","20:55","CAI","SU-BQO"],["061","CAI","21:55","22:55","HRG","SU-BQO"]],"2026-12-11":[["071","CAI","04:50","06:00","LXR","SU-BQL"],["081","CAI","04:40","06:10","ASW","SU-BQN"],["145","CAI","03:45","06:00","AQI","SU-BQC"],["143","CAI","03:00","05:40","AHB","SU-BQK"],["171","CAI","02:15","05:35","AAN","SU-SKB"],["051","CAI","06:00","07:00","SSH","XU-726"],["072","LXR","07:00","08:15","CAI","SU-BQL"],["082","ASW","07:10","08:45","CAI","SU-BQN"],["6531","CAI","06:45","11:20","BCN","SU-BQR"],["146","AQI","07:00","09:40","CAI","SU-BQC"],["144","AHB","06:40","09:40","CAI","SU-BQK"],["172","AAN","06:35","10:50","CAI","SU-SKB"],["052","SSH","08:00","09:10","CAI","XU-726"],["105","CAI","09:40","11:45","ELQ","SU-BQL"],["127","CAI","09:50","12:00","JED","SU-BQN"],["251","CAI","09:35","12:10","RUH","SU-BQM"],["6532","BCN","12:20","17:00","ASW","SU-BQR"],["083","CAI","11:30","13:00","ASW","SU-BQC"],["131","CAI","10:30","13:15","DMM","SU-BQK"],["191","CAI","10:00","12:10","SAW","XU-726"],["106","ELQ","12:45","15:10","CAI","SU-BQL"],["128","JED","13:00","15:20","CAI","SU-BQN"],["252","RUH","13:10","16:20","CAI","SU-BQM"],["6586","ASW","18:00","19:35","CAI","SU-BQR"],["084","ASW","14:00","15:35","CAI","SU-BQC"],["7501","HRG","13:55","18:10","BUD","SU-BQO"],["132","DMM","14:15","17:35","CAI","SU-BQK"],["192","SAW","13:10","15:15","CAI","XU-726"],["107","CAI","16:25","18:00","TUU","SU-BQN"],["7502","BUD","19:10","22:55","HRG","SU-BQO"],["221","CAI","14:20","18:15","BGY","SU-SKB"],["108","TUU","19:00","20:25","CAI","SU-BQN"],["222","BGY","19:15","22:55","CAI","SU-SKB"]],"2026-12-12":[["173","CAI","00:25","03:45","SHJ","XU-726"],["071","CAI","05:20","06:30","LXR","SU-BQL"],["081","CAI","04:30","06:00","ASW","SU-BQN"],["243","CAI","03:00","05:40","AHB","SU-BQK"],["073","CAI","04:55","06:05","LXR","SU-SKB"],["174","SHJ","04:45","09:05","CAI","XU-726"],["072","LXR","07:30","08:45","CAI","SU-BQL"],["082","ASW","07:00","08:35","CAI","SU-BQN"],["6631","CAI","06:45","12:00","MAD","SU-BQR"],["244","AHB","06:40","09:40","CAI","SU-BQK"],["074","LXR","07:05","08:20","CAI","SU-SKB"],["251","CAI","09:35","12:10","RUH","SU-BQL"],["105","CAI","09:40","11:45","ELQ","SU-BQN"],["191","CAI","09:55","12:05","SAW","SU-BQM"],["6632","MAD","12:50","17:50","LXR","SU-BQR"],["231","CAI","09:25","12:10","DMM","SU-BQC"],["051","CAI","10:00","11:05","SSH","XU-726"],["252","RUH","13:10","16:20","CAI","SU-BQL"],["106","ELQ","12:45","15:10","CAI","SU-BQN"],["192","SAW","13:05","15:20","CAI","SU-BQM"],["080","LXR","18:40","19:45","CAI","SU-BQR"],["232","DMM","13:10","16:30","CAI","SU-BQC"],["261","CAI","11:10","13:40","KWI","SU-SKB"],["052","SSH","12:05","13:10","CAI","XU-726"],["139","CAI","18:50","20:35","HAS","SU-BQL"],["201","CAI","16:15","18:30","TIF","SU-BQN"],["107","CAI","16:25","18:00","TUU","SU-BQM"],["109","CAI","17:30","19:05","AJF","SU-BQC"],["262","KWI","14:40","17:50","CAI","SU-SKB"],["127","CAI","14:30","16:40","JED","XU-726"],["140","HAS","21:35","23:45","CAI","SU-BQL"],["202","TIF","19:30","22:05","CAI","SU-BQN"],["108","TUU","19:00","20:25","CAI","SU-BQM"],["110","AJF","20:05","22:00","CAI","SU-BQC"],["128","JED","17:40","20:00","CAI","XU-726"]],"2026-12-13":[["071","CAI","05:25","06:35","LXR","SU-BQL"],["081","CAI","04:30","06:00","ASW","SU-BQN"],["072","LXR","07:35","08:50","CAI","SU-BQL"],["082","ASW","07:00","08:35","CAI","SU-BQN"],["211","CAI","01:55","07:00","ARN","SU-BQR"],["7701","HRG","03:55","08:10","LJU","SU-BQO"],["105","CAI","09:40","11:45","ELQ","SU-BQL"],["127","CAI","09:50","12:00","JED","SU-BQN"],["191","CAI","09:55","12:05","SAW","SU-BQM"],["212","ARN","08:00","12:55","CAI","SU-BQR"],["331","CAI","09:25","12:10","DMM","SU-BQC"],["7702","LJU","09:10","13:00","HRG","SU-BQO"],["251","CAI","09:35","12:10","RUH","SU-BQK"],["051","CAI","10:15","11:15","SSH","SU-SKB"],["106","ELQ","12:45","15:10","CAI","SU-BQL"],["128","JED","13:00","15:20","CAI","SU-BQN"],["192","SAW","13:05","15:20","CAI","SU-BQM"],["332","DMM","13:10","16:30","CAI","SU-BQC"],["7703","HRG","14:00","18:10","BUD","SU-BQO"],["252","RUH","13:10","16:20","CAI","SU-BQK"],["052","SSH","12:15","13:25","CAI","SU-SKB"],["221","CAI","15:05","19:00","BGY","SU-BQR"],["7704","BUD","19:00","22:40","HRG","SU-BQO"],["222","BGY","20:00","23:40","CAI","SU-BQR"],["062","HRG","23:30","00:30","CAI","SU-BQO"]],"2026-12-14":[["173","CAI","00:25","03:45","SHJ","XU-726"],["073","CAI","04:35","05:45","LXR","SU-BQL"],["081","CAI","04:30","06:00","ASW","SU-BQN"],["143","CAI","03:00","05:40","AHB","SU-BQM"],["071","CAI","05:20","06:30","LXR","SU-BQK"],["083","CAI","07:45","09:15","ASW","SU-SKB"],["174","SHJ","04:45","09:05","CAI","XU-726"],["074","LXR","06:45","08:00","CAI","SU-BQL"],["082","ASW","07:00","08:35","CAI","SU-BQN"],["144","AHB","06:40","09:40","CAI","SU-BQM"],["072","LXR","07:30","08:45","CAI","SU-BQK"],["084","ASW","10:15","11:50","CAI","SU-SKB"],["105","CAI","09:40","11:45","ELQ","SU-BQL"],["127","CAI","09:50","12:00","JED","SU-BQN"],["051","CAI","10:30","11:35","SSH","SU-BQM"],["191","CAI","09:55","12:05","SAW","SU-BQR"],["131","CAI","09:25","12:10","DMM","SU-BQC"],["251","CAI","09:35","12:10","RUH","SU-BQK"],["106","ELQ","12:45","15:10","CAI","SU-BQL"],["128","JED","13:00","15:20","CAI","SU-BQN"],["052","SSH","12:35","13:40","CAI","SU-BQM"],["192","SAW","13:05","15:20","CAI","SU-BQR"],["132","DMM","13:10","16:30","CAI","SU-BQC"],["252","RUH","13:10","16:20","CAI","SU-BQK"],["107","CAI","16:25","18:00","TUU","SU-BQL"],["109","CAI","16:25","18:00","AJF","SU-BQM"],["101","CAI","16:15","18:30","TIF","SU-BQR"],["108","TUU","19:00","20:25","CAI","SU-BQL"],["110","AJF","19:00","20:55","CAI","SU-BQM"],["102","TIF","19:30","22:05","CAI","SU-BQR"]],"2026-12-15":[["071","CAI","05:05","06:15","LXR","SU-BQL"],["081","CAI","04:30","06:00","ASW","SU-BQN"],["143","CAI","03:00","05:40","AHB","SU-BQO"],["083","CAI","04:15","05:45","ASW","SU-SKB"],["171","CAI","00:40","04:00","AAN","XU-726"],["072","LXR","07:15","08:30","CAI","SU-BQL"],["082","ASW","07:00","08:35","CAI","SU-BQN"],["144","AHB","06:40","09:40","CAI","SU-BQO"],["084","ASW","06:45","08:20","CAI","SU-SKB"],["172","AAN","05:00","09:15","CAI","XU-726"],["105","CAI","09:40","11:45","ELQ","SU-BQL"],["127","CAI","09:50","12:00","JED","SU-BQN"],["155","CAI","10:20","12:30","BGW","SU-BQM"],["251","CAI","09:35","12:10","RUH","SU-BQR"],["231","CAI","09:25","12:10","DMM","SU-BQC"],["139","CAI","10:15","12:00","HAS","SU-BQK"],["106","ELQ","12:45","15:10","CAI","SU-BQL"],["128","JED","13:00","15:20","CAI","SU-BQN"],["156","BGW","13:30","16:10","CAI","SU-BQM"],["252","RUH","13:10","16:20","CAI","SU-BQR"],["232","DMM","13:10","16:30","CAI","SU-BQC"],["140","HAS","13:00","15:10","CAI","SU-BQK"]]};
+const DAYS=Object.keys(DATA).sort();
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const ARWD=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const ARWDS=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
+const ARMN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const T={
+ en:{eb:'FLIGHT SEARCH',h1:'Flight <b>number</b>',hint:'Type a flight number, pick the day.',m1:'Flight Search',m2:'Departures',
+     lang:'عربي',tagIn:'IN',tagOut:'OUT',flies:'It flies on',sameDay:'On this day: ',
+     noDay:(n,d)=>'No '+n+' on '+d,check:'Check the flight number or pick another day.',
+     typeB:'Type a flight number',typeS:'For example NP173, then pick the day.',foot:'COM_SKD 01-15 Dec 2026 &middot; V.09 &middot; all times UTC'},
+ ar:{eb:'بحث الرحلات',h1:'رقم <b>الرحلة</b>',hint:'اكتب رقم الرحلة، واختار اليوم.',m1:'بحث الرحلات',m2:'الرحلات',
+     lang:'English',tagIn:'قادمة',tagOut:'مغادرة',flies:'بتشغّل في',sameDay:'في نفس اليوم: ',
+     noDay:(n,d)=>'مفيش '+n+' يوم '+d,check:'راجع رقم الرحلة أو اختار يوم تاني.',
+     typeB:'اكتب رقم الرحلة',typeS:'مثال NP173، وبعدها اختار اليوم.',foot:'COM_SKD 01-15 Dec 2026 &middot; V.09 &middot; كل المواعيد UTC'}
+};
+let lang='en';
+try{const s=localStorage.getItem('nilelang');if(s==='ar'||s==='en')lang=s}catch(e){}
+const qp=new URLSearchParams(location.search);
+if(qp.get('lang')==='ar'||qp.get('lang')==='en')lang=qp.get('lang');
+function parts(k){const [y,m,d]=k.split('-').map(Number);const dt=new Date(Date.UTC(y,m-1,d));return{y,m,d,wd:WD[dt.getUTCDay()],idx:dt.getUTCDay()}}
+function dayLabel(k,short){const p=parts(k);return lang==='ar'?((short?ARWDS:ARWD)[p.idx]+' '+p.d+' '+ARMN[p.m-1]):(p.wd+' '+p.d+' '+MON[p.m-1])}
+function todayKey(){const k=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());if(DAYS.includes(k))return k;const t=Date.parse(k+'T00:00:00Z');let best=DAYS[0],bd=Infinity;DAYS.forEach(x=>{const d=Math.abs(Date.parse(x+'T00:00:00Z')-t);if(d<bd){bd=d;best=x}});return best}
+function num(s){return String(s).toUpperCase().replace(/[^0-9A-Z]/g,'').replace(/^(NIA|NP)/,'')}
+function key(s){return num(s).replace(/^0+/,'')}
+function fnum(n){return 'NP'+n}
+const LEGS={};
+DAYS.forEach(d=>{LEGS[d]=DATA[d].map(l=>({n:l[0],k:key(l[0]),apd:l[1],dep:l[2],arr:l[3],apa:l[4],reg:l[5]}))});
+const DAY0=Date.parse(DAYS[0]+'T00:00:00Z');
+function mins(date,t){const base=Math.round((Date.parse(date+'T00:00:00Z')-DAY0)/60000);const [h,m]=t.split(':').map(Number);return base+h*60+m}
+const ALL=[];
+DAYS.forEach(d=>LEGS[d].forEach(l=>{
+  const depM=mins(d,l.dep);
+  const arrM=mins(d,l.arr)+(l.arr<l.dep?1440:0);
+  ALL.push({...l,date:d,depM,arrM});
+}));
+const BYREG={};
+ALL.forEach(r=>{(BYREG[r.reg]=BYREG[r.reg]||[]).push(r)});
+const MAXGAP=72*60;
+function chain(cur){
+  const list=BYREG[cur.reg]||[];
+  let prev=null,next=null;
+  list.forEach(r=>{
+    if(r.date===cur.date&&r.n===cur.n&&r.dep===cur.dep) return;
+    if(r.apa===cur.apd&&r.arrM<=cur.depM&&cur.depM-r.arrM<=MAXGAP&&(!prev||r.arrM>prev.arrM)) prev=r;
+    if(r.apd===cur.apa&&r.depM>=cur.arrM&&r.depM-cur.arrM<=MAXGAP&&(!next||r.depM<next.depM)) next=r;
+  });
+  return {prev,next};
+}
+let day=null;
+function legRow(l,kind){
+  return '<div class="leg"><div class="tag'+(kind==='out'?' o':'')+'">'+(kind==='in'?T[lang].tagIn:T[lang].tagOut)+'</div>'+
+   '<div><div class="l1">'+fnum(l.n)+'<span>'+l.apd+' &rarr; '+l.apa+'</span></div>'+
+   '<div class="l2">'+dayLabel(l.date)+'</div></div>'+
+   '<div class="tm">'+l.dep+' <i>&rarr;</i> '+l.arr+'<em>UTC</em></div></div>';
+}
+function render(){
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.k===day));
+  const out=document.getElementById('out');
+  const q=key(document.getElementById('q').value);
+  if(!q){out.innerHTML='<div class="empty"><b>'+T[lang].typeB+'</b>'+T[lang].typeS+'</div>';return}
+  const hits=LEGS[day].filter(l=>l.k===q);
+  if(!hits.length){
+    const typed=fnum(num(document.getElementById('q').value));
+    const near=LEGS[day].filter(l=>l.k.startsWith(q)).slice(0,6);
+    const di=DAYS.indexOf(day);
+    const close=DAYS.filter(d=>LEGS[d].some(l=>l.k===q))
+      .sort((a,b)=>Math.abs(DAYS.indexOf(a)-di)-Math.abs(DAYS.indexOf(b)-di)||DAYS.indexOf(a)-DAYS.indexOf(b))
+      .slice(0,3).sort((a,b)=>DAYS.indexOf(a)-DAYS.indexOf(b));
+    let html='<div class="empty"><b>'+T[lang].noDay(typed,dayLabel(day))+'</b>';
+    if(close.length){
+      html+='<div class="sub">'+T[lang].flies+'</div><div class="dpills">'+
+        close.map(d=>{const p=parts(d);return '<button class="dpill" data-d="'+d+'"><span>'+(lang==='ar'?ARWDS[p.idx]:WD[p.idx].toUpperCase())+'</span><b>'+p.d+'</b></button>'}).join('')+'</div>';
+    }
+    if(near.length) html+='<div class="sub">'+T[lang].sameDay+near.map(l=>'<a href="#" data-n="'+l.n+'">'+fnum(l.n)+'</a>').join(', ')+'</div>';
+    if(!close.length&&!near.length) html+='<div class="sub">'+T[lang].check+'</div>';
+    html+='</div>';
+    out.innerHTML=html;
+    out.querySelectorAll('a[data-n]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById('q').value=fnum(a.dataset.n);render()});
+    out.querySelectorAll('button[data-d]').forEach(b=>b.onclick=()=>{day=b.dataset.d;render();const on=document.querySelector('.chip.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})});
+    return;
+  }
+  const l=hits[0];
+  const cur=ALL.find(r=>r.date===day&&r.n===l.n&&r.dep===l.dep)||{...l,date:day,depM:mins(day,l.dep),arrM:mins(day,l.arr)+(l.arr<l.dep?1440:0)};
+  const {prev,next}=chain(cur);
+  let inl=null,outl=null;
+  if(cur.apd==='CAI'){ outl=cur; inl=prev; }
+  else if(cur.apa==='CAI'){ inl=cur; outl=next; }
+  else if(prev){ outl=cur; inl=prev; }
+  else if(next){ inl=cur; outl=next; }
+  else { inl=cur; }
+  const keyIn=inl?fnum(inl.n):null, keyOut=outl?fnum(outl.n):null;
+  let keyHTML='';
+  if(keyIn&&keyOut) keyHTML='<span class="p">(</span>'+keyIn+'/'+keyOut+'<span class="p">)</span>';
+  else if(keyIn) keyHTML='<span class="p">(</span>'+keyIn+'<span class="p">)</span>';
+  else if(keyOut) keyHTML='<span class="p">(</span>'+keyOut+'<span class="p">)</span>';
+  else keyHTML='<span class="p">(</span>'+fnum(l.n)+'<span class="p">)</span>';
+  let body='';
+  if(inl) body+=legRow(inl,'in');
+  if(outl) body+=legRow(outl,'out');
+  out.innerHTML='<div class="card"><div class="key">'+keyHTML+'</div><div class="reg">('+l.reg+')</div>'+body+'</div>';
+}
+function buildDays(){
+  const el=document.getElementById('days');
+  el.innerHTML=DAYS.map(k=>{const p=parts(k);const w=lang==='ar'?ARWDS[p.idx]:WD[p.idx].toUpperCase();return '<button class="chip" data-k="'+k+'"><span>'+w+'</span><b>'+p.d+'</b></button>'}).join('');
+  el.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{day=c.dataset.k;render()});
+}
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  document.getElementById('eb').textContent=T[lang].eb;
+  document.getElementById('h1').innerHTML=T[lang].h1;
+  document.getElementById('hint').textContent=T[lang].hint;
+  document.getElementById('m1').textContent=T[lang].m1;
+  document.getElementById('m2').textContent=T[lang].m2;
+  document.getElementById('lang').textContent=T[lang].lang;
+  document.getElementById('foot').innerHTML=T[lang].foot;
+  buildDays();
+  render();
+  const on=document.querySelector('.chip.on'); if(on) on.scrollIntoView({block:'nearest',inline:'center'});
+}
+const menu=document.getElementById('menu');
+const burger=document.getElementById('burger');
+burger.onclick=e=>{e.stopPropagation();menu.classList.toggle('is-open');document.body.classList.toggle('menu-open',menu.classList.contains('is-open'))};
+function closeMenu(){menu.classList.remove('is-open');document.body.classList.remove('menu-open')}
+document.getElementById('scrim').onclick=closeMenu;
+document.addEventListener('click',e=>{if(!menu.contains(e.target)&&e.target!==burger&&!burger.contains(e.target))closeMenu()});
+document.getElementById('midep').onclick=()=>{location.href='./'};
+document.getElementById('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('nilelang',lang)}catch(e){}applyLang()};
+day=DAYS.includes(qp.get('d'))?qp.get('d'):todayKey();
+if(qp.get('q'))document.getElementById('q').value=qp.get('q');
+document.getElementById('q').addEventListener('input',render);
+applyLang();
+</script></body></html>

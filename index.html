@@ -66,13 +66,13 @@ html, body, #app { margin: 0; min-height: 100%; background-color: #05070a; }
 .ns-burger i:nth-child(2){width:14px}
 .ns-burger i:nth-child(3){width:20px}
 .ns-burger:hover i{width:20px}
-.ns-menu{position:absolute;top:56px;right:16px;min-width:186px;padding:6px;border:1px solid #1c2530;border-radius:16px;background:#0b1418;box-shadow:0 18px 44px rgba(0,0,0,.55);opacity:0;transform:translateY(-8px) scale(.96);transform-origin:top right;pointer-events:none;transition:opacity .22s ease,transform .28s cubic-bezier(.22,1.2,.36,1);z-index:20}
+.ns-menu{position:absolute;top:56px;right:16px;min-width:212px;padding:6px;border:1px solid #1c2530;border-radius:16px;background:#0b1418;box-shadow:0 18px 44px rgba(0,0,0,.55);opacity:0;transform:translateY(-8px) scale(.96);transform-origin:top right;pointer-events:none;transition:opacity .22s ease,transform .28s cubic-bezier(.22,1.2,.36,1);z-index:20}
 .ns-menu.is-open{opacity:1;transform:none;pointer-events:auto}
 .ns-scrim{position:fixed;inset:0;background:rgba(3,7,9,.5);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .24s ease;z-index:15}
 body.menu-open .ns-scrim{opacity:1}
-.ns-mi{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:0 12px;border:0;border-radius:12px;background:transparent;color:#e6eef0;font-family:inherit;font-size:15px;font-weight:500;letter-spacing:.04em;cursor:pointer;text-align:left}
+.ns-mi{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:0 14px;border:0;border-radius:12px;background:transparent;color:#e6eef0;font-family:inherit;font-size:18px;font-weight:500;letter-spacing:.03em;cursor:pointer;text-align:left}
 .ns-mi:hover{background:rgba(94,234,212,.1);color:#5eead4}
-.ns-mi svg{width:17px;height:17px;stroke:#5eead4;fill:none;stroke-width:1.8}
+.ns-mi svg{width:20px;height:20px;stroke:#5eead4;fill:none;stroke-width:1.8;flex:0 0 auto}
 .ns-seg{position:relative;display:flex;margin:14px 0 0;padding:4px;border:1px solid #1c2530;border-radius:999px;background:rgba(255,255,255,.03);overflow:hidden}
 .ns-seg-ind{position:absolute;top:4px;left:4px;bottom:4px;width:calc(50% - 4px);border-radius:999px;background:#5eead4;box-shadow:0 8px 22px rgba(94,234,212,.28);transform:translateX(0);transition:transform .46s cubic-bezier(.22,1.28,.36,1)}
 .ns-seg-ind.glide{animation:nsStretch .46s cubic-bezier(.22,1.1,.36,1)}
@@ -143,7 +143,7 @@ function todayKey(){const k=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Ca
 let day=todayKey(),dir=1,mode='dep';
 const app=document.getElementById('app');
 app.innerHTML=`<div class="ns-root"><div class="ns-glow"></div><div class="ns-wrap">
-<div class="ns-eyebrow"><span class="ns-teal">NILE AIR</span><span>CAIRO INTERNATIONAL</span><button class="ns-burger" id="burger" type="button" aria-label="Menu"><i></i><i></i><i></i></button></div><div class="ns-menu" id="menu"><button class="ns-mi" id="mihist" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History</button></div><div class="ns-scrim" id="scrim"></div>
+<div class="ns-eyebrow"><span class="ns-teal">NILE AIR</span><span>CAIRO INTERNATIONAL</span><button class="ns-burger" id="burger" type="button" aria-label="Menu"><i></i><i></i><i></i></button></div><div class="ns-menu" id="menu"><button class="ns-mi" id="misearch" type="button"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>Flight Search</button><button class="ns-mi" id="mihist" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History</button></div><div class="ns-scrim" id="scrim"></div>
 <div class="ns-seg" id="seg" role="tablist"><span class="ns-seg-ind" id="segind"></span><button type="button" class="ns-segbtn is-on" data-m="dep" role="tab">Departures</button><button type="button" class="ns-segbtn" data-m="arr" role="tab">Arrivals</button></div><div class="ns-backrow" id="backrow" style="display:none"><button class="ns-backbtn" id="backbtn" type="button"><b>&#8249;</b>Back</button></div>
 <div class="ns-months" id="months"></div>
 <h1 class="ns-title" id="ttl">Departures</h1><div class="ns-days" id="days"></div>
@@ -244,6 +244,7 @@ function syncSeg(){
 document.querySelectorAll('.ns-segbtn').forEach(b=>b.onclick=()=>{if(b.dataset.m===mode)return;mode=b.dataset.m;dir=1;render();syncSeg()});
 const menu=document.getElementById('menu');
 document.getElementById('burger').onclick=e=>{e.stopPropagation();menu.classList.toggle('is-open');document.body.classList.toggle('menu-open',menu.classList.contains('is-open'))};
+document.getElementById('misearch').onclick=()=>{location.href='search.html'};
 document.getElementById('mihist').onclick=()=>{menu.classList.remove('is-open');document.body.classList.remove('menu-open');mode='hist';histShown=false;window.scrollTo(0,0);render();syncSeg()};
 document.getElementById('backbtn').onclick=()=>{if(mode==='hist'&&closeOpenItem())return;mode='dep';histShown=false;render();syncSeg()};
 document.addEventListener('click',e=>{if(!menu.contains(e.target)){menu.classList.remove('is-open');document.body.classList.remove('menu-open')}});

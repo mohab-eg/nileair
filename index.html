@@ -150,7 +150,7 @@ html[dir=rtl] .ns-ovline{transform-origin:right center}
 .ns-menu{display:none!important}
 body.menu-open{overflow:hidden}
 .ns-ovb{-webkit-tap-highlight-color:transparent}
-</style><script>(function(){var B='2026-12-10-5';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(v){v=(v||'').trim();if(v&&v!==B&&location.search.indexOf('r=')<0){location.replace(location.pathname+'?r='+encodeURIComponent(v));}}).catch(function(){});}catch(e){}})();</script>
+</style><script>(function(){var B='2026-12-10-6';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(v){v=(v||'').trim();if(v&&v!==B&&location.search.indexOf('r=')<0){location.replace(location.pathname+'?r='+encodeURIComponent(v));}}).catch(function(){});}catch(e){}})();</script>
 </head>
 <body><div id="app"></div>
 <script>
@@ -192,6 +192,7 @@ function applyLang(){
 g('ovt1').textContent=L('m1');g('ovt2').textContent=L('m2');
 if(typeof closeMenu==='function'&&typeof menuOpen!=='undefined'&&menuOpen)closeMenu();
  monthsEl.querySelectorAll('.ns-mon').forEach(b=>b.textContent=lang==='ar'?MON_AR[+b.dataset.m.slice(5)-1]:MNAME[+b.dataset.m.slice(5)-1]);
+ try{daysEl.innerHTML='';buildDays()}catch(e){}
  histShown=false;
  render();syncSeg();
 }

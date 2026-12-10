@@ -96,7 +96,7 @@ html[dir=rtl] .reg{text-align:right}
 body.menu-open .scrim{opacity:1}
 
 /* full-screen menu (same behaviour as the departures page) */
-.ovl{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(40px,8.4vh,70px);background:rgba(4,8,10,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .34s ease}
+.ovl{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(40px,8.4vh,70px);background:rgba(4,8,10,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .16s ease}
 .ovl.is-open{opacity:1;pointer-events:auto}
 .ovb{position:relative;display:block;border:0;background:none;color:#e8eef2;font-family:inherit;font-size:clamp(30px,9.4vw,44px);font-weight:500;letter-spacing:.01em;line-height:1.1;padding:0 8px 16px;cursor:pointer;opacity:0;transform:translateY(10px);transition:opacity .42s ease,transform .62s cubic-bezier(.3,1.55,.5,1),color .2s ease}
 .ovl.is-open .ovb{opacity:1;transform:none}
@@ -113,13 +113,55 @@ html[dir=rtl] .burger::before,html[dir=rtl] .burger::after{right:auto;left:0}
 body.menu-open .burger::before{opacity:1;transform:translateY(-50%) rotate(45deg) scale(1)}
 body.menu-open .burger::after{opacity:1;transform:translateY(-50%) rotate(-45deg) scale(1)}
 </style><style id="springcss">
-/* spring-driven menu: lines are SVG paths so they can bend and settle like a weighted stroke */
-.ns-ovline,.ovline{position:absolute;bottom:-5px;left:6px;right:auto;width:calc(100% - 12px);height:12px;background:none!important;border-radius:0;overflow:visible;opacity:0;transform:none!important;transition:none!important;pointer-events:none;will-change:auto}
+/* spring menu: SVG lines that bend, settle and can become a hand-drawn strike on the current page */
+.ns-ovl,.ovl{gap:clamp(18px,3.4vh,30px)}
+.ns-ovh,.ovh{position:relative;display:block;border:0;background:none;color:#5eead4;font-family:inherit;font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;line-height:1.2;padding:0 2px 12px;margin:0 0 clamp(6px,1.4vh,14px);cursor:pointer;opacity:0;transition:opacity .3s ease}
+.ns-ovl.is-open .ns-ovh,.ovl.is-open .ovh{opacity:1}
+.ns-ovh span,.ovh span{transition:color .3s ease}
+.ns-ovh.is-active span,.ovh.is-active span{color:#7c8c93}
+.ns-ovhwave,.ovhwave{position:absolute;left:-3px;top:-2px;width:calc(100% + 6px);height:calc(100% + 4px);overflow:visible;pointer-events:none}
+.ns-ovhwave path,.ovhwave path{fill:none;stroke:#5eead4;stroke-width:2;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset .52s cubic-bezier(.3,1.25,.5,1)}
+.ns-ovh.is-active .ns-ovhwave path,.ovh.is-active .ovhwave path{stroke-dashoffset:0}
+.ns-ovline,.ovline{position:absolute;bottom:-5px;left:6px;right:auto;width:calc(100% - 12px);background:none!important;height:12px;border-radius:0;overflow:visible;opacity:0;transform:none!important;transition:none!important;pointer-events:none}
 .ns-ovline path,.ovline path{fill:none;stroke:#5eead4;stroke-width:2;stroke-linecap:round}
+.ns-ovb span,.ovb span{transition:color .34s ease}
+.ns-ovb.is-active span,.ovb.is-active span{color:#7c8c93}
 .ns-burger::before,.ns-burger::after,.burger::before,.burger::after{transition:none!important;transform:translateY(-50%) rotate(var(--xr,0deg)) scale(var(--xs,.5));opacity:var(--xo,0)}
 .ns-burger::before,.burger::before{--xr:var(--xr1,0deg)}
 .ns-burger::after,.burger::after{--xr:var(--xr2,0deg)}
 .ns-ovl.is-open .ns-ovb,.ns-ovl .ns-ovb,.ovl .ovb,.ovl.is-open .ovb{transform:none!important}
+</style>
+<style id="deskcss">
+@media (min-width:1100px){
+  .ns-wrap,.wrap{max-width:1400px;padding-left:44px;padding-right:44px}
+  .ns-wrap{padding-top:calc(26px + env(safe-area-inset-top))}
+  .ns-eyebrow{gap:24px;font-size:12px}
+  .ns-title{font-size:56px;margin:20px 0 18px}
+  h1{font-size:44px}
+  .hint{font-size:15px}
+  .ns-days{grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:10px}
+  .ns-day{min-height:66px}
+  .ns-day .ns-dnum{font-size:22px}
+  .ns-row{grid-template-columns:minmax(0,150px) minmax(0,110px) minmax(0,1fr) minmax(0,190px) minmax(0,170px);grid-template-areas:"t c n f r";column-gap:26px;padding:19px 6px}
+  .ns-time{font-size:27px}
+  .ns-code{font-size:15px}
+  .ns-name{font-size:19px}
+  .ns-fn,.ns-reg{font-size:18px}
+  .ns-months{margin-top:18px}
+  .field{margin-top:24px}
+  .field input{font-size:21px;padding-top:24px;padding-bottom:24px}
+  .days{margin-left:0;margin-right:0;padding:2px 0 4px;gap:10px;flex-wrap:wrap}
+  .chip{flex:1 1 0;width:auto;min-width:72px}
+  .card{padding:28px 26px 12px}
+  .key{font-size:34px}
+  .leg{grid-template-columns:auto minmax(0,1fr) 250px;column-gap:22px;padding:16px 0}
+  .l1{font-size:17px}
+  .tm{font-size:17px}
+  .foot{font-size:12px}
+  .ns-ovl,.ovl{align-items:flex-start;padding-left:7vw;padding-right:7vw}
+  .ns-ovh,.ovh{font-size:14px}
+  .ns-ovb,.ovb{font-size:clamp(38px,4.6vw,60px);justify-content:flex-start}
+}
 </style>
 </head>
 <body><div class="bg"></div><div class="wrap">
@@ -127,7 +169,7 @@ body.menu-open .burger::after{opacity:1;transform:translateY(-50%) rotate(-45deg
   <span class="t">NILE AIR</span><span id="eb">FLIGHT SEARCH</span>
   <button class="lang" id="lang" type="button">عربي</button>
   <button class="burger" id="burger" type="button" aria-label="Menu"><i></i><i></i><i></i></button>
-  <div class="ovl" id="ovl"><button class="ovb" id="ov1" type="button"><span id="ovt1">Flight Search</span><svg class="ovline" aria-hidden="true"><path d="M0 6 Q0 6 0 6"/></svg></button><button class="ovb" id="ov2" type="button"><span id="ovt2">Departures</span><svg class="ovline" aria-hidden="true"><path d="M0 6 Q0 6 0 6"/></svg></button></div>
+  <div class="ovl" id="ovl"><button class="ovh" id="ovh" type="button"><span id="ovt0">Flights</span><svg class="ovhwave" aria-hidden="true"><path d="M0 0"/></svg></button><button class="ovb" id="ov1" type="button"><span id="ovt1">Flight Search</span><svg class="ovline" aria-hidden="true"><path d="M0 6 Q0 6 0 6"/></svg></button><button class="ovb" id="ov2" type="button"><span id="ovt2">History</span><svg class="ovline" aria-hidden="true"><path d="M0 6 Q0 6 0 6"/></svg></button></div>
 </div>
 <h1 id="h1">Flight <b>number</b></h1>
 <div class="hint" id="hint">Type a flight number, pick the day.</div>
@@ -146,11 +188,11 @@ const ARWD=['الأحد','الاثنين','الثلاثاء','الأربعاء',
 const ARWDS=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
 const ARMN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const T={
- en:{eb:'FLIGHT SEARCH',h1:'Flight <b>number</b>',hint:'Type a flight number, pick the day.',m1:'Flight Search',m2:'Departures',
+ en:{eb:'FLIGHT SEARCH',h1:'Flight <b>number</b>',hint:'Type a flight number, pick the day.',m0:'Flights',m1:'Flight Search',m2:'History',
      lang:'عربي',tagIn:'IN',tagOut:'OUT',flies:'It flies on',sameDay:'On this day: ',
      noDay:(n,d)=>'No '+n+' on '+d,check:'Check the flight number or pick another day.',
      typeB:'Type a flight number',typeS:'For example NP173, then pick the day.',foot:'COM_SKD 01-15 Dec 2026 &middot; V.09 &middot; all times UTC'},
- ar:{eb:'بحث الرحلات',h1:'رقم <b>الرحلة</b>',hint:'اكتب رقم الرحلة، واختار اليوم.',m1:'بحث الرحلات',m2:'الرحلات',
+ ar:{eb:'بحث الرحلات',h1:'رقم <b>الرحلة</b>',hint:'اكتب رقم الرحلة، واختار اليوم.',m0:'الرحلات',m1:'بحث الرحلات',m2:'السجل',
      lang:'English',tagIn:'قادمة',tagOut:'مغادرة',flies:'بتشغّل في',sameDay:'في نفس اليوم: ',
      noDay:(n,d)=>'مفيش '+n+' يوم '+d,check:'راجع رقم الرحلة أو اختار يوم تاني.',
      typeB:'اكتب رقم الرحلة',typeS:'مثال NP173، وبعدها اختار اليوم.',foot:'COM_SKD 01-15 Dec 2026 &middot; V.09 &middot; كل المواعيد UTC'}
@@ -251,6 +293,7 @@ function applyLang(){
   document.getElementById('eb').textContent=T[lang].eb;
   document.getElementById('h1').innerHTML=T[lang].h1;
   document.getElementById('hint').textContent=T[lang].hint;
+  document.getElementById('ovt0').textContent=T[lang].m0;
   document.getElementById('ovt1').textContent=T[lang].m1;
   document.getElementById('ovt2').textContent=T[lang].m2;
   if(typeof menuOpen!=='undefined'&&menuOpen)closeMenu();
@@ -288,7 +331,9 @@ function closeMenu(cb){
 }
 document.getElementById('burger').onclick=e=>{e.stopPropagation();menuOpen?closeMenu():openMenu()};
 document.getElementById('ov1').onclick=()=>closeMenu(()=>{const q=document.getElementById('q');if(q)q.focus();window.scrollTo(0,0)});
-document.getElementById('ov2').onclick=()=>closeMenu(()=>{location.href='./'});
+document.getElementById('ov2').onclick=()=>closeMenu(()=>{location.href='./#hist'});
+document.getElementById('ovh').onclick=()=>closeMenu(()=>{location.href='./'});
+window.ovActive=function(){return 'i1'};
 document.getElementById('ovl').onclick=e=>{if(e.target.id==='ovl')closeMenu()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuOpen)closeMenu()});
 document.getElementById('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('nilelang',lang)}catch(e){}applyLang()};
@@ -300,25 +345,37 @@ applyLang();
 (function(){
  const BURGER=document.querySelector('.ns-burger')||document.querySelector('.burger');
  const OVL=document.getElementById('ovl');
+ const HEAD=document.getElementById('ovh');
  if(!BURGER||!OVL)return;
  const SVGS=[...OVL.querySelectorAll('svg.ns-ovline,svg.ovline')];
  const BARS=[...BURGER.querySelectorAll('i')];
  if(!SVGS.length||!BARS.length)return;
- /* spring constants: stiffness 240 (w=15.5 rad/s), damping 22 => zeta .71, ~4% overshoot, settles in ~.36s */
- const K=240, CY=19, KX=150, CX=17, STAG=0.07, STAGC=0.045, H=12, MID=H/2, BOW=0.0022, BOWMAX=6, XD=0.10;
+ /* pace measured from landonorris.com: shape 70% there at ~0.25s, fully settled ~0.85s.
+    fast primary spring + a soft decaying settle so it reads the same. */
+ const KY=430, CY=26, KX=260, CX=22, STAG=0.03, STAGC=0.035, H=12, MID=H/2, XD=0.06;
+ const BOW=0.0022, BOWMAX=6, WOBA=4.2, WOBT=0.20, WOBP=0.28;
  function S(x,t,k,c){return{x:x,t:t,v:0,k:k,c:c};}
  function step(s,dt){const a=-s.k*(s.x-s.t)-s.c*s.v;s.v+=a*dt;s.x+=s.v*dt;}
  function calm(s){return Math.abs(s.x-s.t)<0.04&&Math.abs(s.v)<2;}
  const L=SVGS.map(function(svg,i){
-   return {svg:svg,path:svg.querySelector('path'),i:i,goal:null,delay:0,
-     xl:S(0,0,KX,CX),xr:S(0,0,KX,CX),y:S(MID,MID,K,CY),b:0,xd:0};
+   return {svg:svg,path:svg.querySelector('path'),i:i,goal:null,delay:0,xd:0,active:false,strike:null,
+     xl:S(0,0,KX,CX),xr:S(0,0,KX,CX),y:S(MID,MID,KY,CY),b:0,wave:S(0,0,300,20),wt:-1,wobbed:false};
  });
- const X={r1:S(0,0,K,17),r2:S(0,0,K,17),s:S(.5,.5,K,17),o:S(0,0,K,20)};
+ const X={r1:S(0,0,KY,24),r2:S(0,0,KY,24),s:S(.5,.5,KY,24),o:S(0,0,KY,26)};
  let raf=null,last=0,gen=0;
+ function wavePath(l,xl,xr,y,amp){
+   const W=Math.max(1,xr-xl), a=amp;
+   return 'M'+xl.toFixed(2)+' '+y.toFixed(2)
+     +' C'+(xl+W*0.17).toFixed(2)+' '+(y-a*2.1).toFixed(2)+' '+(xl+W*0.33).toFixed(2)+' '+(y+a*2.1).toFixed(2)+' '+(xl+W*0.5).toFixed(2)+' '+y.toFixed(2)
+     +' C'+(xl+W*0.67).toFixed(2)+' '+(y-a*2.1).toFixed(2)+' '+(xl+W*0.83).toFixed(2)+' '+(y+a*2.1).toFixed(2)+' '+xr.toFixed(2)+' '+(y+a*0.35).toFixed(2);
+ }
  function draw(l){
-   const xl=l.xl.x,xr=l.xr.x,y=l.y.x,b=l.b;
-   const yl=y+b*0.15,yr=y-b*0.15,my=y+b;
-   const mx=(xl+xr)/2;
+   const xl=l.xl.x,xr=l.xr.x,y=l.y.x+l.wob(l),b=l.b;
+   if(l.wave.x>0.03){
+     l.path.setAttribute('d',wavePath(l,xl,xr,y,1.7*l.wave.x));
+     return;
+   }
+   const yl=y+b*0.15,yr=y-b*0.15,my=y+b,mx=(xl+xr)/2;
    l.path.setAttribute('d','M'+xl.toFixed(2)+' '+yl.toFixed(2)+' Q'+mx.toFixed(2)+' '+my.toFixed(2)+' '+xr.toFixed(2)+' '+yr.toFixed(2));
  }
  function paintX(){
@@ -344,11 +401,13 @@ applyLang();
        l.xd-=dt;
        if(l.xd<=0&&l.goal){l.xl.t=l.goal.xl;l.xr.t=l.goal.xr;}
      }
-     for(let k=0;k<n;k++){step(l.xl,h);step(l.xr,h);step(l.y,h);}
+     for(let k=0;k<n;k++){step(l.xl,h);step(l.xr,h);step(l.y,h);step(l.wave,h);}
      const bt=Math.max(-BOWMAX,Math.min(BOWMAX,-l.y.v*BOW));
-     l.b+=(bt-l.b)*Math.min(1,dt*16);
+     l.b+=(bt-l.b)*Math.min(1,dt*9);
+     if(!l.wobbed&&l.goal&&((l.y.v>0&&l.y.x>l.goal.y)||(l.y.v<0&&l.y.x<l.goal.y))){l.wt=0;l.wobbed=true;}
+     if(l.wt>=0){l.wt+=dt;if(l.wt>0.9)l.wt=-1;}
      draw(l);
-     if(!(calm(l.xl)&&calm(l.xr)&&calm(l.y)&&Math.abs(l.b)<0.08))active=true;
+     if(!(calm(l.xl)&&calm(l.xr)&&calm(l.y)&&calm(l.wave)&&Math.abs(l.b)<0.08&&l.wt<0))active=true;
    }
    for(let k=0;k<n;k++){step(X.r1,h);step(X.r2,h);step(X.s,h);step(X.o,h);}
    paintX();
@@ -361,17 +420,48 @@ applyLang();
    const b=(BARS[l.i]||BARS[0]).getBoundingClientRect();
    return {x:b.left-g.left+b.width/2,y:b.top-g.top+b.height/2,w:b.width};
  }
+ function headWave(){
+   if(!HEAD)return;
+   const sp=HEAD.querySelector('span'),sv=HEAD.querySelector('svg');
+   if(!sp||!sv)return;
+   const w=sv.clientWidth||120,h=sv.clientHeight||16;
+   const y=h*0.52,a=3.1;
+   sv.querySelector('path').setAttribute('d',
+     'M2 '+y.toFixed(1)+' C'+(w*0.18).toFixed(1)+' '+(y-a*2).toFixed(1)+' '+(w*0.3).toFixed(1)+' '+(y+a*2).toFixed(1)+' '+(w*0.46).toFixed(1)+' '+y.toFixed(1)
+     +' C'+(w*0.62).toFixed(1)+' '+(y-a*2).toFixed(1)+' '+(w*0.8).toFixed(1)+' '+(y+a*2).toFixed(1)+' '+(w-2).toFixed(1)+' '+(y-a*0.6).toFixed(1));
+ }
+ function setActive(){
+   const act=(typeof window.ovActive==='function')?window.ovActive():null;
+   if(HEAD){const on=(act==='h');HEAD.classList.toggle('is-active',on);if(on)headWave();}
+   L.forEach(function(l){
+     const key='i'+(l.i+1);
+     const on=(act===key);
+     l.active=on;
+     const btn=l.svg.closest('.ns-ovb,.ovb');
+     if(btn)btn.classList.toggle('is-active',on);
+   });
+ }
  function openMenu(){
    if(window.menuOpen)return;
    window.menuOpen=true;menuOpen=true;
    document.body.classList.add('menu-open');
    OVL.classList.add('is-open');
+   setActive();
    ++gen;
    L.forEach(function(l){
      const g=geo(l),p=barPoint(l,g),w=Math.max(6,p.w);
-     l.xl=S(p.x-w/2,0,KX,CX);l.xr=S(p.x+w/2,g.W,KX,CX);l.y=S(p.y,MID,K,CY);
-     l.b=0;l.xd=0;l.delay=l.i*STAG;l.goal={xl:0,xr:g.W,y:MID};
-     if(l.delay<=0){l.y.t=MID;l.xd=XD;}
+     let targetY=MID,strike=null;
+     if(l.active){
+       const sp=l.svg.closest('.ns-ovb,.ovb').querySelector('span');
+       const sr=sp.getBoundingClientRect();
+       strike=(sr.top-g.top+sr.height*0.52);
+       targetY=strike;
+     }
+     l.strike=strike;
+     l.xl=S(p.x-w/2,0,KX,CX);l.xr=S(p.x+w/2,g.W,KX,CX);l.y=S(p.y,MID,KY,CY);
+     l.b=0;l.wave=S(0,l.active?1:0,300,20);l.wt=-1;l.wobbed=false;l.xd=0;
+     l.delay=l.i*STAG;l.goal={xl:0,xr:g.W,y:targetY};
+     if(l.delay<=0){l.y.t=targetY;l.xd=XD;}
      l.svg.style.opacity='1';
      draw(l);
    });
@@ -384,11 +474,14 @@ applyLang();
    const my=++gen;
    OVL.classList.remove('is-open');
    document.body.classList.remove('menu-open');
+   if(HEAD)HEAD.classList.remove('is-active');
+   L.forEach(function(l){const b=l.svg.closest('.ns-ovb,.ovb');if(b)b.classList.remove('is-active');});
    X.r1.t=0;X.r2.t=0;X.s.t=.5;X.o.t=0;
    L.forEach(function(l){
      const g=geo(l),p=barPoint(l,g),w=Math.max(6,p.w);
      l.delay=(L.length-1-l.i)*STAGC;
-     l.xd=0;l.goal={xl:p.x-w/2,xr:p.x+w/2,y:p.y};
+     l.wave.t=0;l.wt=-1;l.wobbed=false;
+     l.goal={xl:p.x-w/2,xr:p.x+w/2,y:p.y};
      if(l.delay<=0){l.xl.t=l.goal.xl;l.xr.t=l.goal.xr;l.y.t=l.goal.y;}
    });
    run();
@@ -396,8 +489,9 @@ applyLang();
      if(my!==gen)return;
      L.forEach(function(l){l.svg.style.opacity='0';});
      if(cb)cb();
-   },700);
+   },620);
  }
+ L.forEach(function(l){l.wob=function(){ if(l.wt<0)return 0; return WOBA*Math.exp(-l.wt/WOBT)*Math.sin(2*Math.PI*l.wt/WOBP); };});
  window.openMenu=openMenu;window.closeMenu=closeMenu;
  const btn=document.getElementById('burger');
  if(btn)btn.onclick=function(e){e.stopPropagation();window.menuOpen?closeMenu():openMenu();};

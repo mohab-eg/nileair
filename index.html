@@ -19,7 +19,7 @@ body{background-color:#05070a}
 html, body, #app { margin: 0; min-height: 100%; background-color: #05070a; }
 .ns-root { position: relative; min-height: 100vh; overflow: hidden; background-color: #05070a; color: #fff; font-family: Quicksand, 'Noto Kufi Arabic', 'Avenir Next', 'Segoe UI', system-ui, sans-serif; font-weight: 300; }
 .ns-glow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(70% 38% at 15% 0%, rgba(30,70,110,.55), transparent 70%), radial-gradient(60% 30% at 100% 100%, rgba(50,40,110,.35), transparent 70%); }
-.ns-wrap { position: relative; max-width: 720px; margin: 0 auto; padding: 22px 16px 28px; }
+.ns-wrap { position: relative; max-width: 720px; margin: 0 auto; padding: calc(30px + env(safe-area-inset-top)) 16px calc(34px + env(safe-area-inset-bottom)); }
 .ns-eyebrow { display: flex; gap: 14px; font-size: 11px; letter-spacing: .2em; color: #5f6b78; font-weight: 500; }
 .ns-eyebrow .ns-teal { color: #5eead4; font-weight: 700; }
 .ns-title { margin: 14px 0 14px; font-size: 44px; font-weight: 300; letter-spacing: -.01em; }
@@ -59,14 +59,14 @@ html, body, #app { margin: 0; min-height: 100%; background-color: #05070a; }
 .ns-day .ns-dnum { font-size: 19px; }
 @media (min-width: 560px) { .ns-days { grid-template-columns: repeat(8, 1fr); } }
 
-.ns-eyebrow{align-items:center}
+.ns-eyebrow{align-items:center;position:relative}
 .ns-burger{margin-left:auto;width:40px;height:40px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:5px;border:0;background:transparent;cursor:pointer;padding:0}
 .ns-burger i{display:block;height:2px;border-radius:2px;background:#5eead4;transition:width .3s cubic-bezier(.22,1.2,.36,1),background .3s}
 .ns-burger i:nth-child(1){width:20px}
 .ns-burger i:nth-child(2){width:14px}
 .ns-burger i:nth-child(3){width:20px}
 .ns-burger:hover i{width:20px}
-.ns-menu{position:absolute;top:56px;right:16px;min-width:212px;padding:6px;border:1px solid #1c2530;border-radius:16px;background:#0b1418;box-shadow:0 18px 44px rgba(0,0,0,.55);opacity:0;transform:translateY(-8px) scale(.96);transform-origin:top right;pointer-events:none;transition:opacity .22s ease,transform .28s cubic-bezier(.22,1.2,.36,1);z-index:20}
+.ns-menu{position:absolute;top:46px;right:0;min-width:212px;padding:6px;border:1px solid #1c2530;border-radius:16px;background:#0b1418;box-shadow:0 18px 44px rgba(0,0,0,.55);opacity:0;transform:translateY(-8px) scale(.96);transform-origin:top right;pointer-events:none;transition:opacity .22s ease,transform .28s cubic-bezier(.22,1.2,.36,1);z-index:20}
 .ns-menu.is-open{opacity:1;transform:none;pointer-events:auto}
 .ns-scrim{position:fixed;inset:0;background:rgba(3,7,9,.5);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .24s ease;z-index:15}
 body.menu-open .ns-scrim{opacity:1}
@@ -130,14 +130,27 @@ body.menu-open .ns-scrim{opacity:1}
 .ns-eyebrow .ns-burger{margin-inline-start:0}
 html[dir=rtl] *{letter-spacing:0!important}
 html[dir=rtl] .ns-mi{text-align:right}
-html[dir=rtl] .ns-menu{right:auto;left:16px;transform-origin:top left}
+html[dir=rtl] .ns-menu{right:auto;left:0;transform-origin:top left}
 html[dir=rtl] .ns-seg-ind{left:auto;right:4px}
 html[dir=rtl] .ns-backbtn b{display:inline-block;transform:scaleX(-1)}
 html[dir=rtl] .ns-chev{transform:scaleX(-1)}
 html[dir=rtl] .ns-navchev{transform:scaleX(-1)}
 html[dir=rtl] .ns-time,html[dir=rtl] .ns-code,html[dir=rtl] .ns-fn,html[dir=rtl] .ns-reg{unicode-bidi:isolate}
 html[dir=rtl] .ns-sub,html[dir=rtl] .ns-foot,html[dir=rtl] .ns-hint{letter-spacing:0}
-</style><script>(function(){var B='2026-12-10-2';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(v){v=(v||'').trim();if(v&&v!==B&&location.search.indexOf('r=')<0){location.replace(location.pathname+'?r='+encodeURIComponent(v));}}).catch(function(){});}catch(e){}})();</script>
+
+/* full-screen menu: words centred, burger lines morph into underlines */
+.ns-ovl{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(40px,8.4vh,70px);background:rgba(4,8,10,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .34s ease}
+.ns-ovl.is-open{opacity:1;pointer-events:auto}
+.ns-ovb{position:relative;display:block;border:0;background:none;color:#e8eef2;font-family:inherit;font-size:clamp(30px,9.4vw,44px);font-weight:500;letter-spacing:.01em;line-height:1.1;padding:0 8px 16px;cursor:pointer;opacity:0;transition:opacity .42s ease,color .2s ease}
+.ns-ovl.is-open .ns-ovb{opacity:1}
+.ns-ovl.is-open .ns-ovb:nth-of-type(2){transition-delay:.07s}
+.ns-ovb:hover,.ns-ovb:active{color:#5eead4}
+.ns-ovline{position:absolute;bottom:0;left:8px;right:8px;width:auto;height:2px;border-radius:2px;background:#5eead4;transform-origin:left center;will-change:transform;opacity:0}
+html[dir=rtl] .ns-ovline{transform-origin:right center}
+.ns-menu{display:none!important}
+body.menu-open{overflow:hidden}
+.ns-ovb{-webkit-tap-highlight-color:transparent}
+</style><script>(function(){var B='2026-12-10-5';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(v){v=(v||'').trim();if(v&&v!==B&&location.search.indexOf('r=')<0){location.replace(location.pathname+'?r='+encodeURIComponent(v));}}).catch(function(){});}catch(e){}})();</script>
 </head>
 <body><div id="app"></div>
 <script>
@@ -176,6 +189,8 @@ function applyLang(){
  const map={ebsub:L('eb'),m1:L('m1'),m2:L('m2'),seg1:L('dep'),seg2:L('arr'),backlbl:L('back')};
  Object.keys(map).forEach(k=>{const e=g(k);if(e)e.textContent=map[k]});
  g('lang').textContent=L('lang');
+g('ovt1').textContent=L('m1');g('ovt2').textContent=L('m2');
+if(typeof closeMenu==='function'&&typeof menuOpen!=='undefined'&&menuOpen)closeMenu();
  monthsEl.querySelectorAll('.ns-mon').forEach(b=>b.textContent=lang==='ar'?MON_AR[+b.dataset.m.slice(5)-1]:MNAME[+b.dataset.m.slice(5)-1]);
  histShown=false;
  render();syncSeg();
@@ -185,7 +200,7 @@ function todayKey(){const k=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Ca
 let day=todayKey(),dir=1,mode='dep';
 const app=document.getElementById('app');
 app.innerHTML=`<div class="ns-root"><div class="ns-glow"></div><div class="ns-wrap">
-<div class="ns-eyebrow"><span class="ns-teal">NILE AIR</span><span id="ebsub">CAIRO INTERNATIONAL</span><button class="ns-lang" id="lang" type="button">عربي</button><button class="ns-burger" id="burger" type="button" aria-label="Menu"><i></i><i></i><i></i></button></div><div class="ns-menu" id="menu"><button class="ns-mi" id="misearch" type="button"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><span id="m1">Flight Search</span></button><button class="ns-mi" id="mihist" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="m2">History</span></button></div><div class="ns-scrim" id="scrim"></div>
+<div class="ns-eyebrow"><span class="ns-teal">NILE AIR</span><span id="ebsub">CAIRO INTERNATIONAL</span><button class="ns-lang" id="lang" type="button">عربي</button><button class="ns-burger" id="burger" type="button" aria-label="Menu"><i></i><i></i><i></i></button></div><div class="ns-menu" id="menu"><button class="ns-mi" id="misearch" type="button"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><span id="m1">Flight Search</span></button><button class="ns-mi" id="mihist" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="m2">History</span></button></div><div class="ns-scrim" id="scrim"></div><div class="ns-ovl" id="ovl"><button class="ns-ovb" id="ov1" type="button"><span id="ovt1">Flight Search</span><i class="ns-ovline"></i></button><button class="ns-ovb" id="ov2" type="button"><span id="ovt2">History</span><i class="ns-ovline"></i></button></div>
 <div class="ns-seg" id="seg" role="tablist"><span class="ns-seg-ind" id="segind"></span><button type="button" class="ns-segbtn is-on" data-m="dep" role="tab"><span id="seg1">Departures</span></button><button type="button" class="ns-segbtn" data-m="arr" role="tab"><span id="seg2">Arrivals</span></button></div><div class="ns-backrow" id="backrow" style="display:none"><button class="ns-backbtn" id="backbtn" type="button"><b>&#8249;</b><span id="backlbl">Back</span></button></div>
 <div class="ns-months" id="months"></div>
 <h1 class="ns-title" id="ttl">Departures</h1><div class="ns-days" id="days"></div>
@@ -284,9 +299,47 @@ function syncSeg(){
   document.getElementById('seg').style.display=(mode==='hist')?'none':'flex';
 }
 document.querySelectorAll('.ns-segbtn').forEach(b=>b.onclick=()=>{if(b.dataset.m===mode)return;mode=b.dataset.m;dir=1;render();syncSeg()});
+let menuOpen=false;
+function bline(i){const a=document.querySelectorAll('.ns-burger i');return a[i]}
+function ovlines(){return [...document.querySelectorAll('#ovl .ns-ovline')]}
+function closedT(ln,bl){const prev=ln.style.transform;ln.style.transition='none';ln.style.transform='none';const a=ln.getBoundingClientRect();ln.style.transform=prev;const b=bl.getBoundingClientRect();const sx=b.width/a.width;const dx=b.left-a.left+(b.width-a.width*sx)/2*(document.dir==='rtl'?-1:1);const dy=b.top-a.top;return 'translate('+dx+'px,'+dy+'px) scaleX('+sx+')'}
+function openMenu(){
+ if(menuOpen)return;menuOpen=true;
+ document.body.classList.add('menu-open');
+ const ovl=document.getElementById('ovl');
+ ovl.classList.add('is-open');
+ const lns=ovlines(),b0=bline(0),b1=bline(1),b2=bline(2);
+ lns.forEach((ln,i)=>{ln.style.transition='none';ln.style.transform=closedT(ln,i?b1:b0);ln.style.opacity='1'});
+ if(b0){b0.style.transition='opacity .16s ease';b0.style.opacity='0'}
+ if(b1){b1.style.transition='opacity .16s ease';b1.style.opacity='0'}
+ if(b2){b2.style.transition='width .32s cubic-bezier(.22,1.2,.36,1)';b2.style.width='12px'}
+ const go=()=>{if(!menuOpen)return;lns.forEach((ln,i)=>{ln.style.transition='transform .66s cubic-bezier(.24,.92,.26,1) '+(i*80)+'ms';ln.style.transform='none'})};
+ requestAnimationFrame(()=>requestAnimationFrame(go));
+ setTimeout(go,70);
+}
+function closeMenu(cb){
+ if(!menuOpen){if(cb)cb();return}
+ menuOpen=false;
+ const lns=ovlines(),b0=bline(0),b1=bline(1),b2=bline(2);
+ lns.forEach((ln,i)=>{ln.style.transition='transform .46s cubic-bezier(.3,.9,.28,1) '+((1-i)*45)+'ms';ln.style.transform=closedT(ln,i?b1:b0)});
+ document.getElementById('ovl').classList.remove('is-open');
+ document.body.classList.remove('menu-open');
+ setTimeout(()=>{
+  lns.forEach(ln=>{ln.style.transition='none';ln.style.transform='none';ln.style.opacity='0'});
+  [b0,b1,b2].forEach(b=>{if(b){b.style.transition='opacity .3s ease';b.style.opacity='1'}});
+  if(b2){b2.style.transition='width .3s cubic-bezier(.22,1.2,.36,1)';b2.style.width=''};
+  lns.forEach(ln=>{ln.style.transform='none'});
+  if(cb)cb();
+ },540);
+}
+document.getElementById('burger').onclick=e=>{e.stopPropagation();menuOpen?closeMenu():openMenu()};
 const menu=document.getElementById('menu');
-document.getElementById('burger').onclick=e=>{e.stopPropagation();menu.classList.toggle('is-open');document.body.classList.toggle('menu-open',menu.classList.contains('is-open'))};
+
 document.getElementById('misearch').onclick=()=>{location.href='search.html'};
+document.getElementById('ov1').onclick=()=>closeMenu(()=>{location.href='search.html'});
+document.getElementById('ov2').onclick=()=>closeMenu(()=>{mode='hist';histShown=false;window.scrollTo(0,0);render();syncSeg()});
+document.getElementById('ovl').onclick=e=>{if(e.target.id==='ovl')closeMenu()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuOpen)closeMenu()});
 document.getElementById('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('nilelang',lang)}catch(e){}applyLang()};
 document.getElementById('mihist').onclick=()=>{menu.classList.remove('is-open');document.body.classList.remove('menu-open');mode='hist';histShown=false;window.scrollTo(0,0);render();syncSeg()};
 document.getElementById('backbtn').onclick=()=>{if(mode==='hist'&&closeOpenItem())return;mode='dep';histShown=false;render();syncSeg()};

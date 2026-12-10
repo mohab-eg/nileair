@@ -144,7 +144,7 @@ html[dir=rtl] .ns-time,html[dir=rtl] .ns-code,html[dir=rtl] .ns-fn,html[dir=rtl]
 html[dir=rtl] .ns-sub,html[dir=rtl] .ns-foot,html[dir=rtl] .ns-hint{letter-spacing:0}
 
 /* full-screen menu: words centred, burger lines morph into underlines */
-.ns-ovl{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(40px,8.4vh,70px);background:rgba(4,8,10,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .34s ease}
+.ns-ovl{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(40px,8.4vh,70px);background:rgba(4,8,10,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .16s ease}
 .ns-ovl.is-open{opacity:1;pointer-events:auto}
 .ns-ovb{position:relative;display:block;border:0;background:none;color:#e8eef2;font-family:inherit;font-size:clamp(30px,9.4vw,44px);font-weight:500;letter-spacing:.01em;line-height:1.1;padding:0 8px 16px;cursor:pointer;opacity:0;transform:translateY(10px);transition:opacity .42s ease,transform .62s cubic-bezier(.3,1.55,.5,1),color .2s ease}
 .ns-ovl.is-open .ns-ovb{opacity:1;transform:none}
@@ -155,15 +155,57 @@ html[dir=rtl] .ns-ovline{transform-origin:right center}
 .ns-menu{display:none!important}
 body.menu-open{overflow:hidden}
 .ns-ovb{-webkit-tap-highlight-color:transparent}
-</style><script>(function(){var B='2026-12-10-10';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(v){v=(v||'').trim();if(v&&v!==B&&location.search.indexOf('r=')<0){location.replace(location.pathname+'?r='+encodeURIComponent(v));}}).catch(function(){});}catch(e){}})();</script>
+</style><script>(function(){var B='2026-12-10-11';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(v){v=(v||'').trim();if(v&&v!==B&&location.search.indexOf('r=')<0){location.replace(location.pathname+'?r='+encodeURIComponent(v));}}).catch(function(){});}catch(e){}})();</script>
 <style id="springcss">
-/* spring-driven menu: lines are SVG paths so they can bend and settle like a weighted stroke */
-.ns-ovline,.ovline{position:absolute;bottom:-5px;left:6px;right:auto;width:calc(100% - 12px);height:12px;background:none!important;border-radius:0;overflow:visible;opacity:0;transform:none!important;transition:none!important;pointer-events:none;will-change:auto}
+/* spring menu: SVG lines that bend, settle and can become a hand-drawn strike on the current page */
+.ns-ovl,.ovl{gap:clamp(18px,3.4vh,30px)}
+.ns-ovh,.ovh{position:relative;display:block;border:0;background:none;color:#5eead4;font-family:inherit;font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;line-height:1.2;padding:0 2px 12px;margin:0 0 clamp(6px,1.4vh,14px);cursor:pointer;opacity:0;transition:opacity .3s ease}
+.ns-ovl.is-open .ns-ovh,.ovl.is-open .ovh{opacity:1}
+.ns-ovh span,.ovh span{transition:color .3s ease}
+.ns-ovh.is-active span,.ovh.is-active span{color:#7c8c93}
+.ns-ovhwave,.ovhwave{position:absolute;left:-3px;top:-2px;width:calc(100% + 6px);height:calc(100% + 4px);overflow:visible;pointer-events:none}
+.ns-ovhwave path,.ovhwave path{fill:none;stroke:#5eead4;stroke-width:2;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset .52s cubic-bezier(.3,1.25,.5,1)}
+.ns-ovh.is-active .ns-ovhwave path,.ovh.is-active .ovhwave path{stroke-dashoffset:0}
+.ns-ovline,.ovline{position:absolute;bottom:-5px;left:6px;right:auto;width:calc(100% - 12px);background:none!important;height:12px;border-radius:0;overflow:visible;opacity:0;transform:none!important;transition:none!important;pointer-events:none}
 .ns-ovline path,.ovline path{fill:none;stroke:#5eead4;stroke-width:2;stroke-linecap:round}
+.ns-ovb span,.ovb span{transition:color .34s ease}
+.ns-ovb.is-active span,.ovb.is-active span{color:#7c8c93}
 .ns-burger::before,.ns-burger::after,.burger::before,.burger::after{transition:none!important;transform:translateY(-50%) rotate(var(--xr,0deg)) scale(var(--xs,.5));opacity:var(--xo,0)}
 .ns-burger::before,.burger::before{--xr:var(--xr1,0deg)}
 .ns-burger::after,.burger::after{--xr:var(--xr2,0deg)}
 .ns-ovl.is-open .ns-ovb,.ns-ovl .ns-ovb,.ovl .ovb,.ovl.is-open .ovb{transform:none!important}
+</style>
+<style id="deskcss">
+@media (min-width:1100px){
+  .ns-wrap,.wrap{max-width:1400px;padding-left:44px;padding-right:44px}
+  .ns-wrap{padding-top:calc(26px + env(safe-area-inset-top))}
+  .ns-eyebrow{gap:24px;font-size:12px}
+  .ns-title{font-size:56px;margin:20px 0 18px}
+  h1{font-size:44px}
+  .hint{font-size:15px}
+  .ns-days{grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:10px}
+  .ns-day{min-height:66px}
+  .ns-day .ns-dnum{font-size:22px}
+  .ns-row{grid-template-columns:minmax(0,150px) minmax(0,110px) minmax(0,1fr) minmax(0,190px) minmax(0,170px);grid-template-areas:"t c n f r";column-gap:26px;padding:19px 6px}
+  .ns-time{font-size:27px}
+  .ns-code{font-size:15px}
+  .ns-name{font-size:19px}
+  .ns-fn,.ns-reg{font-size:18px}
+  .ns-months{margin-top:18px}
+  .field{margin-top:24px}
+  .field input{font-size:21px;padding-top:24px;padding-bottom:24px}
+  .days{margin-left:0;margin-right:0;padding:2px 0 4px;gap:10px;flex-wrap:wrap}
+  .chip{flex:1 1 0;width:auto;min-width:72px}
+  .card{padding:28px 26px 12px}
+  .key{font-size:34px}
+  .leg{grid-template-columns:auto minmax(0,1fr) 250px;column-gap:22px;padding:16px 0}
+  .l1{font-size:17px}
+  .tm{font-size:17px}
+  .foot{font-size:12px}
+  .ns-ovl,.ovl{align-items:flex-start;padding-left:7vw;padding-right:7vw}
+  .ns-ovh,.ovh{font-size:14px}
+  .ns-ovb,.ovb{font-size:clamp(38px,4.6vw,60px);justify-content:flex-start}
+}
 </style>
 </head>
 <body><div id="app"></div>
@@ -182,11 +224,11 @@ const NAMES_AR={AAN:'العين',AHB:'أبها',AJF:'الجوف',AQI:'القيص
 const EN2AR={'January':'يناير','February':'فبراير','March':'مارس','April':'أبريل','May':'مايو','June':'يونيو','July':'يوليو','August':'أغسطس','September':'سبتمبر','October':'أكتوبر','November':'نوفمبر','December':'ديسمبر','Jan':'يناير','Feb':'فبراير','Mar':'مارس','Apr':'أبريل','Jun':'يونيو','Jul':'يوليو','Aug':'أغسطس','Sep':'سبتمبر','Oct':'أكتوبر','Nov':'نوفمبر','Dec':'ديسمبر'};
 let lang=(()=>{try{const s=localStorage.getItem('nilelang');return s==='ar'?'ar':'en'}catch(e){return 'en'}})();
 const T={
- en:{eb:'CAIRO INTERNATIONAL',m1:'Flight Search',m2:'History',dep:'Departures',arr:'Arrivals',hist:'History',back:'Back',
+ en:{eb:'CAIRO INTERNATIONAL',m0:'Flights',m1:'Flight Search',m2:'History',dep:'Departures',arr:'Arrivals',hist:'History',back:'Back',
   footDep:'Cairo (CAI) departures only · Nile Air ',footArr:'Cairo (CAI) arrivals only · Nile Air ',
   footHist:'Every Nile Air schedule version received, newest first',onpage:'ON PAGE',recv:'Received ',tapv:'Tap a version to open it',
   lang:'عربي',utc:'all times UTC'},
- ar:{eb:'مطار القاهرة الدولي',m1:'بحث الرحلات',m2:'السجل',dep:'المغادرات',arr:'الوصول',hist:'السجل',back:'رجوع',
+ ar:{eb:'مطار القاهرة الدولي',m0:'الرحلات',m1:'بحث الرحلات',m2:'السجل',dep:'المغادرات',arr:'الوصول',hist:'السجل',back:'رجوع',
   footDep:'القاهرة (CAI) مغادرة فقط · نايل إير ',footArr:'القاهرة (CAI) وصول فقط · نايل إير ',
   footHist:'كل نسخ جدول نايل إير اللي وصلت، الأحدث الأول',onpage:'المعروضة',recv:'وصلت ',tapv:'دوس على نسخة تفتحها',
   lang:'English',utc:'كل المواعيد UTC'}
@@ -203,7 +245,7 @@ function applyLang(){
  const map={ebsub:L('eb'),m1:L('m1'),m2:L('m2'),seg1:L('dep'),seg2:L('arr'),backlbl:L('back')};
  Object.keys(map).forEach(k=>{const e=g(k);if(e)e.textContent=map[k]});
  g('lang').textContent=L('lang');
-g('ovt1').textContent=L('m1');g('ovt2').textContent=L('m2');
+g('ovt0').textContent=L('m0');g('ovt1').textContent=L('m1');g('ovt2').textContent=L('m2');
 if(typeof closeMenu==='function'&&typeof menuOpen!=='undefined'&&menuOpen)closeMenu();
  monthsEl.querySelectorAll('.ns-mon').forEach(b=>b.textContent=lang==='ar'?MON_AR[+b.dataset.m.slice(5)-1]:MNAME[+b.dataset.m.slice(5)-1]);
  try{daysEl.innerHTML='';buildDays()}catch(e){}
@@ -215,7 +257,7 @@ function todayKey(){const k=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Ca
 let day=todayKey(),dir=1,mode='dep';
 const app=document.getElementById('app');
 app.innerHTML=`<div class="ns-root"><div class="ns-glow"></div><div class="ns-wrap">
-<div class="ns-eyebrow"><span class="ns-teal">NILE AIR</span><span id="ebsub">CAIRO INTERNATIONAL</span><button class="ns-lang" id="lang" type="button">عربي</button><button class="ns-burger" id="burger" type="button" aria-label="Menu"><i></i><i></i><i></i></button></div><div class="ns-menu" id="menu"><button class="ns-mi" id="misearch" type="button"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><span id="m1">Flight Search</span></button><button class="ns-mi" id="mihist" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="m2">History</span></button></div><div class="ns-scrim" id="scrim"></div><div class="ns-ovl" id="ovl"><button class="ns-ovb" id="ov1" type="button"><span id="ovt1">Flight Search</span><svg class="ns-ovline" aria-hidden="true"><path d="M0 6 Q0 6 0 6"/></svg></button><button class="ns-ovb" id="ov2" type="button"><span id="ovt2">History</span><svg class="ns-ovline" aria-hidden="true"><path d="M0 6 Q0 6 0 6"/></svg></button></div>
+<div class="ns-eyebrow"><span class="ns-teal">NILE AIR</span><span id="ebsub">CAIRO INTERNATIONAL</span><button class="ns-lang" id="lang" type="button">عربي</button><button class="ns-burger" id="burger" type="button" aria-label="Menu"><i></i><i></i><i></i></button></div><div class="ns-menu" id="menu"><button class="ns-mi" id="misearch" type="button"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><span id="m1">Flight Search</span></button><button class="ns-mi" id="mihist" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="m2">History</span></button></div><div class="ns-scrim" id="scrim"></div><div class="ns-ovl" id="ovl"><button class="ns-ovh" id="ovh" type="button"><span id="ovt0">Flights</span><svg class="ns-ovhwave" aria-hidden="true"><path d="M0 0"/></svg></button><button class="ns-ovb" id="ov1" type="button"><span id="ovt1">Flight Search</span><svg class="ns-ovline" aria-hidden="true"><path d="M0 6 Q0 6 0 6"/></svg></button><button class="ns-ovb" id="ov2" type="button"><span id="ovt2">History</span><svg class="ns-ovline" aria-hidden="true"><path d="M0 6 Q0 6 0 6"/></svg></button></div>
 <div class="ns-seg" id="seg" role="tablist"><span class="ns-seg-ind" id="segind"></span><button type="button" class="ns-segbtn is-on" data-m="dep" role="tab"><span id="seg1">Departures</span></button><button type="button" class="ns-segbtn" data-m="arr" role="tab"><span id="seg2">Arrivals</span></button></div><div class="ns-backrow" id="backrow" style="display:none"><button class="ns-backbtn" id="backbtn" type="button"><b>&#8249;</b><span id="backlbl">Back</span></button></div>
 <div class="ns-months" id="months"></div>
 <h1 class="ns-title" id="ttl">Departures</h1><div class="ns-days" id="days"></div>
@@ -348,6 +390,8 @@ const menu=document.getElementById('menu');
 document.getElementById('misearch').onclick=()=>{location.href='search.html'};
 document.getElementById('ov1').onclick=()=>closeMenu(()=>{location.href='search.html'});
 document.getElementById('ov2').onclick=()=>closeMenu(()=>{mode='hist';histShown=false;window.scrollTo(0,0);render();syncSeg()});
+document.getElementById('ovh').onclick=()=>closeMenu(()=>{mode='dep';histShown=false;window.scrollTo(0,0);render();syncSeg()});
+window.ovActive=function(){return mode==='hist'?'i2':'h'};
 document.getElementById('ovl').onclick=e=>{if(e.target.id==='ovl')closeMenu()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuOpen)closeMenu()});
 document.getElementById('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('nilelang',lang)}catch(e){}applyLang()};
@@ -355,29 +399,42 @@ document.getElementById('mihist').onclick=()=>{menu.classList.remove('is-open');
 document.getElementById('backbtn').onclick=()=>{if(mode==='hist'&&closeOpenItem())return;mode='dep';histShown=false;render();syncSeg()};
 document.addEventListener('click',e=>{if(!menu.contains(e.target)){menu.classList.remove('is-open');document.body.classList.remove('menu-open')}});
 applyLang();
+if(location.hash==='#hist'){mode='hist';histShown=false;render();syncSeg()}
 </script><script id="springmenu">
 (function(){
  const BURGER=document.querySelector('.ns-burger')||document.querySelector('.burger');
  const OVL=document.getElementById('ovl');
+ const HEAD=document.getElementById('ovh');
  if(!BURGER||!OVL)return;
  const SVGS=[...OVL.querySelectorAll('svg.ns-ovline,svg.ovline')];
  const BARS=[...BURGER.querySelectorAll('i')];
  if(!SVGS.length||!BARS.length)return;
- /* spring constants: stiffness 240 (w=15.5 rad/s), damping 22 => zeta .71, ~4% overshoot, settles in ~.36s */
- const K=240, CY=19, KX=150, CX=17, STAG=0.07, STAGC=0.045, H=12, MID=H/2, BOW=0.0022, BOWMAX=6, XD=0.10;
+ /* pace measured from landonorris.com: shape 70% there at ~0.25s, fully settled ~0.85s.
+    fast primary spring + a soft decaying settle so it reads the same. */
+ const KY=430, CY=26, KX=260, CX=22, STAG=0.03, STAGC=0.035, H=12, MID=H/2, XD=0.06;
+ const BOW=0.0022, BOWMAX=6, WOBA=4.2, WOBT=0.20, WOBP=0.28;
  function S(x,t,k,c){return{x:x,t:t,v:0,k:k,c:c};}
  function step(s,dt){const a=-s.k*(s.x-s.t)-s.c*s.v;s.v+=a*dt;s.x+=s.v*dt;}
  function calm(s){return Math.abs(s.x-s.t)<0.04&&Math.abs(s.v)<2;}
  const L=SVGS.map(function(svg,i){
-   return {svg:svg,path:svg.querySelector('path'),i:i,goal:null,delay:0,
-     xl:S(0,0,KX,CX),xr:S(0,0,KX,CX),y:S(MID,MID,K,CY),b:0,xd:0};
+   return {svg:svg,path:svg.querySelector('path'),i:i,goal:null,delay:0,xd:0,active:false,strike:null,
+     xl:S(0,0,KX,CX),xr:S(0,0,KX,CX),y:S(MID,MID,KY,CY),b:0,wave:S(0,0,300,20),wt:-1,wobbed:false};
  });
- const X={r1:S(0,0,K,17),r2:S(0,0,K,17),s:S(.5,.5,K,17),o:S(0,0,K,20)};
+ const X={r1:S(0,0,KY,24),r2:S(0,0,KY,24),s:S(.5,.5,KY,24),o:S(0,0,KY,26)};
  let raf=null,last=0,gen=0;
+ function wavePath(l,xl,xr,y,amp){
+   const W=Math.max(1,xr-xl), a=amp;
+   return 'M'+xl.toFixed(2)+' '+y.toFixed(2)
+     +' C'+(xl+W*0.17).toFixed(2)+' '+(y-a*2.1).toFixed(2)+' '+(xl+W*0.33).toFixed(2)+' '+(y+a*2.1).toFixed(2)+' '+(xl+W*0.5).toFixed(2)+' '+y.toFixed(2)
+     +' C'+(xl+W*0.67).toFixed(2)+' '+(y-a*2.1).toFixed(2)+' '+(xl+W*0.83).toFixed(2)+' '+(y+a*2.1).toFixed(2)+' '+xr.toFixed(2)+' '+(y+a*0.35).toFixed(2);
+ }
  function draw(l){
-   const xl=l.xl.x,xr=l.xr.x,y=l.y.x,b=l.b;
-   const yl=y+b*0.15,yr=y-b*0.15,my=y+b;
-   const mx=(xl+xr)/2;
+   const xl=l.xl.x,xr=l.xr.x,y=l.y.x+l.wob(l),b=l.b;
+   if(l.wave.x>0.03){
+     l.path.setAttribute('d',wavePath(l,xl,xr,y,1.7*l.wave.x));
+     return;
+   }
+   const yl=y+b*0.15,yr=y-b*0.15,my=y+b,mx=(xl+xr)/2;
    l.path.setAttribute('d','M'+xl.toFixed(2)+' '+yl.toFixed(2)+' Q'+mx.toFixed(2)+' '+my.toFixed(2)+' '+xr.toFixed(2)+' '+yr.toFixed(2));
  }
  function paintX(){
@@ -403,11 +460,13 @@ applyLang();
        l.xd-=dt;
        if(l.xd<=0&&l.goal){l.xl.t=l.goal.xl;l.xr.t=l.goal.xr;}
      }
-     for(let k=0;k<n;k++){step(l.xl,h);step(l.xr,h);step(l.y,h);}
+     for(let k=0;k<n;k++){step(l.xl,h);step(l.xr,h);step(l.y,h);step(l.wave,h);}
      const bt=Math.max(-BOWMAX,Math.min(BOWMAX,-l.y.v*BOW));
-     l.b+=(bt-l.b)*Math.min(1,dt*16);
+     l.b+=(bt-l.b)*Math.min(1,dt*9);
+     if(!l.wobbed&&l.goal&&((l.y.v>0&&l.y.x>l.goal.y)||(l.y.v<0&&l.y.x<l.goal.y))){l.wt=0;l.wobbed=true;}
+     if(l.wt>=0){l.wt+=dt;if(l.wt>0.9)l.wt=-1;}
      draw(l);
-     if(!(calm(l.xl)&&calm(l.xr)&&calm(l.y)&&Math.abs(l.b)<0.08))active=true;
+     if(!(calm(l.xl)&&calm(l.xr)&&calm(l.y)&&calm(l.wave)&&Math.abs(l.b)<0.08&&l.wt<0))active=true;
    }
    for(let k=0;k<n;k++){step(X.r1,h);step(X.r2,h);step(X.s,h);step(X.o,h);}
    paintX();
@@ -420,17 +479,48 @@ applyLang();
    const b=(BARS[l.i]||BARS[0]).getBoundingClientRect();
    return {x:b.left-g.left+b.width/2,y:b.top-g.top+b.height/2,w:b.width};
  }
+ function headWave(){
+   if(!HEAD)return;
+   const sp=HEAD.querySelector('span'),sv=HEAD.querySelector('svg');
+   if(!sp||!sv)return;
+   const w=sv.clientWidth||120,h=sv.clientHeight||16;
+   const y=h*0.52,a=3.1;
+   sv.querySelector('path').setAttribute('d',
+     'M2 '+y.toFixed(1)+' C'+(w*0.18).toFixed(1)+' '+(y-a*2).toFixed(1)+' '+(w*0.3).toFixed(1)+' '+(y+a*2).toFixed(1)+' '+(w*0.46).toFixed(1)+' '+y.toFixed(1)
+     +' C'+(w*0.62).toFixed(1)+' '+(y-a*2).toFixed(1)+' '+(w*0.8).toFixed(1)+' '+(y+a*2).toFixed(1)+' '+(w-2).toFixed(1)+' '+(y-a*0.6).toFixed(1));
+ }
+ function setActive(){
+   const act=(typeof window.ovActive==='function')?window.ovActive():null;
+   if(HEAD){const on=(act==='h');HEAD.classList.toggle('is-active',on);if(on)headWave();}
+   L.forEach(function(l){
+     const key='i'+(l.i+1);
+     const on=(act===key);
+     l.active=on;
+     const btn=l.svg.closest('.ns-ovb,.ovb');
+     if(btn)btn.classList.toggle('is-active',on);
+   });
+ }
  function openMenu(){
    if(window.menuOpen)return;
    window.menuOpen=true;menuOpen=true;
    document.body.classList.add('menu-open');
    OVL.classList.add('is-open');
+   setActive();
    ++gen;
    L.forEach(function(l){
      const g=geo(l),p=barPoint(l,g),w=Math.max(6,p.w);
-     l.xl=S(p.x-w/2,0,KX,CX);l.xr=S(p.x+w/2,g.W,KX,CX);l.y=S(p.y,MID,K,CY);
-     l.b=0;l.xd=0;l.delay=l.i*STAG;l.goal={xl:0,xr:g.W,y:MID};
-     if(l.delay<=0){l.y.t=MID;l.xd=XD;}
+     let targetY=MID,strike=null;
+     if(l.active){
+       const sp=l.svg.closest('.ns-ovb,.ovb').querySelector('span');
+       const sr=sp.getBoundingClientRect();
+       strike=(sr.top-g.top+sr.height*0.52);
+       targetY=strike;
+     }
+     l.strike=strike;
+     l.xl=S(p.x-w/2,0,KX,CX);l.xr=S(p.x+w/2,g.W,KX,CX);l.y=S(p.y,MID,KY,CY);
+     l.b=0;l.wave=S(0,l.active?1:0,300,20);l.wt=-1;l.wobbed=false;l.xd=0;
+     l.delay=l.i*STAG;l.goal={xl:0,xr:g.W,y:targetY};
+     if(l.delay<=0){l.y.t=targetY;l.xd=XD;}
      l.svg.style.opacity='1';
      draw(l);
    });
@@ -443,11 +533,14 @@ applyLang();
    const my=++gen;
    OVL.classList.remove('is-open');
    document.body.classList.remove('menu-open');
+   if(HEAD)HEAD.classList.remove('is-active');
+   L.forEach(function(l){const b=l.svg.closest('.ns-ovb,.ovb');if(b)b.classList.remove('is-active');});
    X.r1.t=0;X.r2.t=0;X.s.t=.5;X.o.t=0;
    L.forEach(function(l){
      const g=geo(l),p=barPoint(l,g),w=Math.max(6,p.w);
      l.delay=(L.length-1-l.i)*STAGC;
-     l.xd=0;l.goal={xl:p.x-w/2,xr:p.x+w/2,y:p.y};
+     l.wave.t=0;l.wt=-1;l.wobbed=false;
+     l.goal={xl:p.x-w/2,xr:p.x+w/2,y:p.y};
      if(l.delay<=0){l.xl.t=l.goal.xl;l.xr.t=l.goal.xr;l.y.t=l.goal.y;}
    });
    run();
@@ -455,8 +548,9 @@ applyLang();
      if(my!==gen)return;
      L.forEach(function(l){l.svg.style.opacity='0';});
      if(cb)cb();
-   },700);
+   },620);
  }
+ L.forEach(function(l){l.wob=function(){ if(l.wt<0)return 0; return WOBA*Math.exp(-l.wt/WOBT)*Math.sin(2*Math.PI*l.wt/WOBP); };});
  window.openMenu=openMenu;window.closeMenu=closeMenu;
  const btn=document.getElementById('burger');
  if(btn)btn.onclick=function(e){e.stopPropagation();window.menuOpen?closeMenu():openMenu();};

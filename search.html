@@ -112,13 +112,22 @@ body.menu-open .burger{position:relative;z-index:70}
 html[dir=rtl] .burger::before,html[dir=rtl] .burger::after{right:auto;left:0}
 body.menu-open .burger::before{opacity:1;transform:translateY(-50%) rotate(45deg) scale(1)}
 body.menu-open .burger::after{opacity:1;transform:translateY(-50%) rotate(-45deg) scale(1)}
-</style></head>
+</style><style id="springcss">
+/* spring-driven menu: lines are SVG paths so they can bend and settle like a weighted stroke */
+.ns-ovline,.ovline{position:absolute;bottom:-5px;left:8px;right:8px;width:auto;height:12px;background:none!important;border-radius:0;overflow:visible;opacity:0;transform:none!important;transition:none!important;pointer-events:none;will-change:auto}
+.ns-ovline path,.ovline path{fill:none;stroke:#5eead4;stroke-width:2;stroke-linecap:round}
+.ns-burger::before,.ns-burger::after,.burger::before,.burger::after{transition:none!important;transform:translateY(-50%) rotate(var(--xr,0deg)) scale(var(--xs,.5));opacity:var(--xo,0)}
+.ns-burger::before,.burger::before{--xr:var(--xr1,0deg)}
+.ns-burger::after,.burger::after{--xr:var(--xr2,0deg)}
+.ns-ovl.is-open .ns-ovb,.ns-ovl .ns-ovb,.ovl .ovb,.ovl.is-open .ovb{transform:none!important}
+</style>
+</head>
 <body><div class="bg"></div><div class="wrap">
 <div class="eyebrow">
   <span class="t">NILE AIR</span><span id="eb">FLIGHT SEARCH</span>
   <button class="lang" id="lang" type="button">عربي</button>
   <button class="burger" id="burger" type="button" aria-label="Menu"><i></i><i></i><i></i></button>
-  <div class="ovl" id="ovl"><button class="ovb" id="ov1" type="button"><span id="ovt1">Flight Search</span><i class="ovline"></i></button><button class="ovb" id="ov2" type="button"><span id="ovt2">Departures</span><i class="ovline"></i></button></div>
+  <div class="ovl" id="ovl"><button class="ovb" id="ov1" type="button"><span id="ovt1">Flight Search</span><svg class="ovline" aria-hidden="true"><path d="M0 6 Q0 6 0 6"/></svg></button><button class="ovb" id="ov2" type="button"><span id="ovt2">Departures</span><svg class="ovline" aria-hidden="true"><path d="M0 6 Q0 6 0 6"/></svg></button></div>
 </div>
 <h1 id="h1">Flight <b>number</b></h1>
 <div class="hint" id="hint">Type a flight number, pick the day.</div>
@@ -287,4 +296,113 @@ day=DAYS.includes(qp.get('d'))?qp.get('d'):todayKey();
 if(qp.get('q'))document.getElementById('q').value=qp.get('q');
 document.getElementById('q').addEventListener('input',render);
 applyLang();
-</script></body></html>
+</script><script id="springmenu">
+(function(){
+ const BURGER=document.querySelector('.ns-burger')||document.querySelector('.burger');
+ const OVL=document.getElementById('ovl');
+ if(!BURGER||!OVL)return;
+ const SVGS=[...OVL.querySelectorAll('svg.ns-ovline,svg.ovline')];
+ const BARS=[...BURGER.querySelectorAll('i')];
+ if(!SVGS.length||!BARS.length)return;
+ /* spring constants: stiffness 240 (w=15.5 rad/s), damping 22 => zeta .71, ~4% overshoot, settles in ~.36s */
+ const K=240, CY=19, KX=150, CX=17, STAG=0.07, STAGC=0.045, H=12, MID=H/2, BOW=0.0022, BOWMAX=6, XD=0.10;
+ function S(x,t,k,c){return{x:x,t:t,v:0,k:k,c:c};}
+ function step(s,dt){const a=-s.k*(s.x-s.t)-s.c*s.v;s.v+=a*dt;s.x+=s.v*dt;}
+ function calm(s){return Math.abs(s.x-s.t)<0.04&&Math.abs(s.v)<2;}
+ const L=SVGS.map(function(svg,i){
+   return {svg:svg,path:svg.querySelector('path'),i:i,goal:null,delay:0,
+     xl:S(0,0,KX,CX),xr:S(0,0,KX,CX),y:S(MID,MID,K,CY),b:0,xd:0};
+ });
+ const X={r1:S(0,0,K,17),r2:S(0,0,K,17),s:S(.5,.5,K,17),o:S(0,0,K,20)};
+ let raf=null,last=0,gen=0;
+ function draw(l){
+   const xl=l.xl.x,xr=l.xr.x,y=l.y.x,b=l.b;
+   const yl=y+b*0.15,yr=y-b*0.15,my=y+b;
+   const mx=(xl+xr)/2;
+   l.path.setAttribute('d','M'+xl.toFixed(2)+' '+yl.toFixed(2)+' Q'+mx.toFixed(2)+' '+my.toFixed(2)+' '+xr.toFixed(2)+' '+yr.toFixed(2));
+ }
+ function paintX(){
+   BURGER.style.setProperty('--xr1',X.r1.x.toFixed(2)+'deg');
+   BURGER.style.setProperty('--xr2',X.r2.x.toFixed(2)+'deg');
+   BURGER.style.setProperty('--xs',X.s.x.toFixed(3));
+   BURGER.style.setProperty('--xo',Math.max(0,Math.min(1,X.o.x)).toFixed(3));
+ }
+ function frame(ts){
+   if(!last)last=ts;
+   let dt=(ts-last)/1000;last=ts;
+   if(!(dt>0))dt=0.016;
+   dt=Math.min(dt,0.05);
+   const n=Math.max(1,Math.ceil(dt/0.004)),h=dt/n;
+   let active=false;
+   for(const l of L){
+     if(l.delay>0){
+       l.delay-=dt;active=true;
+       if(l.delay<=0&&l.goal){l.y.t=l.goal.y;l.xd=XD;}
+       draw(l);continue;
+     }
+     if(l.xd>0){
+       l.xd-=dt;
+       if(l.xd<=0&&l.goal){l.xl.t=l.goal.xl;l.xr.t=l.goal.xr;}
+     }
+     for(let k=0;k<n;k++){step(l.xl,h);step(l.xr,h);step(l.y,h);}
+     const bt=Math.max(-BOWMAX,Math.min(BOWMAX,-l.y.v*BOW));
+     l.b+=(bt-l.b)*Math.min(1,dt*16);
+     draw(l);
+     if(!(calm(l.xl)&&calm(l.xr)&&calm(l.y)&&Math.abs(l.b)<0.08))active=true;
+   }
+   for(let k=0;k<n;k++){step(X.r1,h);step(X.r2,h);step(X.s,h);step(X.o,h);}
+   paintX();
+   if(!(calm(X.r1)&&calm(X.r2)&&calm(X.s)&&calm(X.o)))active=true;
+   if(active){raf=requestAnimationFrame(frame);}else{raf=null;last=0;}
+ }
+ function run(){if(!raf){last=0;raf=requestAnimationFrame(frame);}}
+ function geo(l){const r=l.svg.getBoundingClientRect();return {W:r.width,left:r.left,top:r.top};}
+ function barPoint(l,g){
+   const b=(BARS[l.i]||BARS[0]).getBoundingClientRect();
+   return {x:b.left-g.left+b.width/2,y:b.top-g.top+b.height/2,w:b.width};
+ }
+ function openMenu(){
+   if(window.menuOpen)return;
+   window.menuOpen=true;menuOpen=true;
+   document.body.classList.add('menu-open');
+   OVL.classList.add('is-open');
+   ++gen;
+   L.forEach(function(l){
+     const g=geo(l),p=barPoint(l,g),w=Math.max(6,p.w);
+     l.xl=S(p.x-w/2,0,KX,CX);l.xr=S(p.x+w/2,g.W,KX,CX);l.y=S(p.y,MID,K,CY);
+     l.b=0;l.xd=0;l.delay=l.i*STAG;l.goal={xl:0,xr:g.W,y:MID};
+     if(l.delay<=0){l.y.t=MID;l.xd=XD;}
+     l.svg.style.opacity='1';
+     draw(l);
+   });
+   X.r1.t=45;X.r2.t=-45;X.s.t=1;X.o.t=1;
+   paintX();run();
+ }
+ function closeMenu(cb){
+   if(!window.menuOpen){if(cb)cb();return;}
+   window.menuOpen=false;menuOpen=false;
+   const my=++gen;
+   OVL.classList.remove('is-open');
+   document.body.classList.remove('menu-open');
+   X.r1.t=0;X.r2.t=0;X.s.t=.5;X.o.t=0;
+   L.forEach(function(l){
+     const g=geo(l),p=barPoint(l,g),w=Math.max(6,p.w);
+     l.delay=(L.length-1-l.i)*STAGC;
+     l.xd=0;l.goal={xl:p.x-w/2,xr:p.x+w/2,y:p.y};
+     if(l.delay<=0){l.xl.t=l.goal.xl;l.xr.t=l.goal.xr;l.y.t=l.goal.y;}
+   });
+   run();
+   setTimeout(function(){
+     if(my!==gen)return;
+     L.forEach(function(l){l.svg.style.opacity='0';});
+     if(cb)cb();
+   },700);
+ }
+ window.openMenu=openMenu;window.closeMenu=closeMenu;
+ const btn=document.getElementById('burger');
+ if(btn)btn.onclick=function(e){e.stopPropagation();window.menuOpen?closeMenu():openMenu();};
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&window.menuOpen)closeMenu();});
+ paintX();
+})();
+</script>
+</body></html>

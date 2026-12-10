@@ -163,8 +163,35 @@ body.menu-open .burger::after{opacity:1;transform:translateY(-50%) rotate(-45deg
   .ns-ovb,.ovb{font-size:clamp(38px,4.6vw,60px);justify-content:flex-start}
 }
 </style>
-</head>
-<body><div class="bg"></div><div class="wrap">
+<style id="pgcss">
+#pgwipe{position:fixed;inset:0;z-index:90;pointer-events:none;background:#05070a;transform:translateX(100%);will-change:transform}
+#pgwipe::before{content:"";position:absolute;top:0;bottom:0;left:0;width:2px;background:#5eead4;opacity:.9}
+#pgwipe.is-cover{transform:translateX(0);transition:none}
+#pgwipe.is-out{transform:translateX(-100%);transition:transform .38s cubic-bezier(.2,.9,.2,1)}
+@media (prefers-reduced-motion: reduce){#pgwipe{display:none}}
+</style><script id="pgjs">(function(){
+ window.pgGo=function(fn){
+  var w=document.getElementById('pgwipe');
+  var red=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!w||red){if(fn)fn();return;}
+  w.classList.remove('is-cover','is-out');
+  w.style.transition='transform .30s cubic-bezier(.45,0,.25,1)';
+  w.style.transform='translateX(0)';
+  setTimeout(function(){
+   if(fn)fn();
+   setTimeout(function(){
+    w.style.transition='transform .38s cubic-bezier(.2,.9,.2,1)';
+    w.style.transform='translateX(-100%)';
+    setTimeout(function(){w.style.transition='none';w.style.transform='translateX(100%)';},430);
+   },70);
+  },300);
+ };
+ window.pgNavTo=function(url){try{sessionStorage.setItem('pgNav','1')}catch(e){};window.pgGo(function(){location.href=url})};
+})();</script></head>
+<body>
+<div class="pgwipe" id="pgwipe"></div>
+<script>(function(){var w=document.getElementById('pgwipe');var came=false;try{came=sessionStorage.getItem('pgNav')==='1';sessionStorage.removeItem('pgNav')}catch(e){}if(came){w.classList.add('is-cover');}})();</script>
+<script>document.addEventListener('DOMContentLoaded',function(){var w=document.getElementById('pgwipe');if(!w||!w.classList.contains('is-cover'))return;requestAnimationFrame(function(){requestAnimationFrame(function(){w.classList.add('is-out');setTimeout(function(){w.classList.remove('is-cover','is-out');w.style.transition='none';w.style.transform='translateX(100%)';},430)})})});</script><div class="bg"></div><div class="wrap">
 <div class="eyebrow">
   <span class="t">NILE AIR</span><span id="eb">FLIGHT SEARCH</span>
   <button class="lang" id="lang" type="button">عربي</button>
@@ -331,8 +358,8 @@ function closeMenu(cb){
 }
 document.getElementById('burger').onclick=e=>{e.stopPropagation();menuOpen?closeMenu():openMenu()};
 document.getElementById('ov1').onclick=()=>closeMenu(()=>{const q=document.getElementById('q');if(q)q.focus();window.scrollTo(0,0)});
-document.getElementById('ov2').onclick=()=>closeMenu(()=>{location.href='./#hist'});
-document.getElementById('ovh').onclick=()=>closeMenu(()=>{location.href='./'});
+document.getElementById('ov2').onclick=()=>{closeMenu();setTimeout(()=>pgNavTo('./#hist'),160)};
+document.getElementById('ovh').onclick=()=>{closeMenu();setTimeout(()=>pgNavTo('./'),160)};
 window.ovActive=function(){return 'i1'};
 document.getElementById('ovl').onclick=e=>{if(e.target.id==='ovl')closeMenu()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuOpen)closeMenu()});

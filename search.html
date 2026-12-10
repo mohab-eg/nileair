@@ -153,14 +153,13 @@ DAYS.forEach(d=>LEGS[d].forEach(l=>{
 }));
 const BYREG={};
 ALL.forEach(r=>{(BYREG[r.reg]=BYREG[r.reg]||[]).push(r)});
-const MAXGAP=72*60;
 function chain(cur){
   const list=BYREG[cur.reg]||[];
   let prev=null,next=null;
   list.forEach(r=>{
     if(r.date===cur.date&&r.n===cur.n&&r.dep===cur.dep) return;
-    if(r.apa===cur.apd&&r.arrM<=cur.depM&&cur.depM-r.arrM<=MAXGAP&&(!prev||r.arrM>prev.arrM)) prev=r;
-    if(r.apd===cur.apa&&r.depM>=cur.arrM&&r.depM-cur.arrM<=MAXGAP&&(!next||r.depM<next.depM)) next=r;
+    if(r.apa===cur.apd&&r.arrM<=cur.depM&&(!prev||r.arrM>prev.arrM)) prev=r;
+    if(r.apd===cur.apa&&r.depM>=cur.arrM&&(!next||r.depM<next.depM)) next=r;
   });
   return {prev,next};
 }

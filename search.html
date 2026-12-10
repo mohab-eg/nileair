@@ -94,16 +94,31 @@ html[dir=rtl] .reg{text-align:right}
 .foot{margin-top:22px;font-size:11px;color:#4f5a66;letter-spacing:.06em;text-align:center}
 .scrim{position:fixed;inset:0;background:rgba(3,7,9,.45);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .24s ease;z-index:15}
 body.menu-open .scrim{opacity:1}
+
+/* full-screen menu (same behaviour as the departures page) */
+.ovl{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(40px,8.4vh,70px);background:rgba(4,8,10,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .34s ease}
+.ovl.is-open{opacity:1;pointer-events:auto}
+.ovb{position:relative;display:block;border:0;background:none;color:#e8eef2;font-family:inherit;font-size:clamp(30px,9.4vw,44px);font-weight:500;letter-spacing:.01em;line-height:1.1;padding:0 8px 16px;cursor:pointer;opacity:0;transform:translateY(10px);transition:opacity .42s ease,transform .62s cubic-bezier(.3,1.55,.5,1),color .2s ease}
+.ovl.is-open .ovb{opacity:1;transform:none}
+.ovl.is-open .ovb:nth-of-type(2){transition-delay:.07s}
+.ovb:hover,.ovb:active{color:#5eead4}
+.ovline{position:absolute;bottom:0;left:8px;right:8px;width:auto;height:2px;border-radius:2px;background:#5eead4;transform-origin:left center;will-change:transform;opacity:0}
+html[dir=rtl] .ovline{transform-origin:right center}
+.burger{position:relative}
+.burger i{opacity:1;transition:opacity .28s ease .3s,width .44s cubic-bezier(.34,1.6,.5,1),background .3s}
+body.menu-open .burger i{opacity:0;transition:opacity .14s ease}
+body.menu-open .burger{position:relative;z-index:70}
+.burger::before,.burger::after{content:'';position:absolute;right:0;top:50%;width:20px;height:2px;border-radius:2px;background:#5eead4;opacity:0;transform:translateY(-50%) rotate(0deg) scale(.5);transition:opacity .18s ease,transform .58s cubic-bezier(.34,1.75,.5,1)}
+html[dir=rtl] .burger::before,html[dir=rtl] .burger::after{right:auto;left:0}
+body.menu-open .burger::before{opacity:1;transform:translateY(-50%) rotate(45deg) scale(1)}
+body.menu-open .burger::after{opacity:1;transform:translateY(-50%) rotate(-45deg) scale(1)}
 </style></head>
 <body><div class="bg"></div><div class="wrap">
 <div class="eyebrow">
   <span class="t">NILE AIR</span><span id="eb">FLIGHT SEARCH</span>
   <button class="lang" id="lang" type="button">عربي</button>
   <button class="burger" id="burger" type="button" aria-label="Menu"><i></i><i></i><i></i></button>
-  <div class="menu" id="menu">
-    <button class="mi cur" id="misearch" type="button"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><span id="m1">Flight Search</span></button>
-    <button class="mi" id="midep" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="m2">Departures</span></button>
-  </div>
+  <div class="ovl" id="ovl"><button class="ovb" id="ov1" type="button"><span id="ovt1">Flight Search</span><i class="ovline"></i></button><button class="ovb" id="ov2" type="button"><span id="ovt2">Departures</span><i class="ovline"></i></button></div>
 </div>
 <h1 id="h1">Flight <b>number</b></h1>
 <div class="hint" id="hint">Type a flight number, pick the day.</div>
@@ -227,21 +242,46 @@ function applyLang(){
   document.getElementById('eb').textContent=T[lang].eb;
   document.getElementById('h1').innerHTML=T[lang].h1;
   document.getElementById('hint').textContent=T[lang].hint;
-  document.getElementById('m1').textContent=T[lang].m1;
-  document.getElementById('m2').textContent=T[lang].m2;
+  document.getElementById('ovt1').textContent=T[lang].m1;
+  document.getElementById('ovt2').textContent=T[lang].m2;
+  if(typeof menuOpen!=='undefined'&&menuOpen)closeMenu();
   document.getElementById('lang').textContent=T[lang].lang;
   document.getElementById('foot').innerHTML=T[lang].foot;
   buildDays();
   render();
   const on=document.querySelector('.chip.on'); if(on) on.scrollIntoView({block:'nearest',inline:'center'});
 }
-const menu=document.getElementById('menu');
-const burger=document.getElementById('burger');
-burger.onclick=e=>{e.stopPropagation();menu.classList.toggle('is-open');document.body.classList.toggle('menu-open',menu.classList.contains('is-open'))};
-function closeMenu(){menu.classList.remove('is-open');document.body.classList.remove('menu-open')}
-document.getElementById('scrim').onclick=closeMenu;
-document.addEventListener('click',e=>{if(!menu.contains(e.target)&&e.target!==burger&&!burger.contains(e.target))closeMenu()});
-document.getElementById('midep').onclick=()=>{location.href='./'};
+let menuOpen=false;
+function bline(i){return document.querySelectorAll('.burger i')[i]}
+function ovlines(){return [...document.querySelectorAll('#ovl .ovline')]}
+function closedT(ln,bl){const prev=ln.style.transform;ln.style.transition='none';ln.style.transform='none';const a=ln.getBoundingClientRect();ln.style.transform=prev;const b=bl.getBoundingClientRect();const sx=b.width/a.width;const dx=b.left-a.left+(b.width-a.width*sx)/2*(document.dir==='rtl'?-1:1);const dy=b.top-a.top;return 'translate('+dx+'px,'+dy+'px) scaleX('+sx+')'}
+function openMenu(){
+ if(menuOpen)return;menuOpen=true;
+ document.body.classList.add('menu-open');
+ document.getElementById('ovl').classList.add('is-open');
+ const lns=ovlines(),b0=bline(0),b1=bline(1);
+ lns.forEach((ln,i)=>{ln.style.transition='none';ln.style.transform=closedT(ln,i?b1:b0);ln.style.opacity='1'});
+ const go=()=>{if(!menuOpen)return;lns.forEach((ln,i)=>{ln.style.transition='transform .8s cubic-bezier(.32,1.5,.5,1) '+(i*90)+'ms';ln.style.transform='none'})};
+ requestAnimationFrame(()=>requestAnimationFrame(go));
+ setTimeout(go,70);
+}
+function closeMenu(cb){
+ if(!menuOpen){if(cb)cb();return}
+ menuOpen=false;
+ const lns=ovlines(),b0=bline(0),b1=bline(1);
+ lns.forEach((ln,i)=>{ln.style.transition='transform .58s cubic-bezier(.4,1.3,.5,1) '+((1-i)*50)+'ms';ln.style.transform=closedT(ln,i?b1:b0)});
+ document.getElementById('ovl').classList.remove('is-open');
+ document.body.classList.remove('menu-open');
+ setTimeout(()=>{
+  lns.forEach(ln=>{ln.style.transition='none';ln.style.transform='none';ln.style.opacity='0'});
+  if(cb)cb();
+ },560);
+}
+document.getElementById('burger').onclick=e=>{e.stopPropagation();menuOpen?closeMenu():openMenu()};
+document.getElementById('ov1').onclick=()=>closeMenu(()=>{const q=document.getElementById('q');if(q)q.focus();window.scrollTo(0,0)});
+document.getElementById('ov2').onclick=()=>closeMenu(()=>{location.href='./'});
+document.getElementById('ovl').onclick=e=>{if(e.target.id==='ovl')closeMenu()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuOpen)closeMenu()});
 document.getElementById('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('nilelang',lang)}catch(e){}applyLang()};
 day=DAYS.includes(qp.get('d'))?qp.get('d'):todayKey();
 if(qp.get('q'))document.getElementById('q').value=qp.get('q');

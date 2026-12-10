@@ -155,11 +155,11 @@ html[dir=rtl] .ns-ovline{transform-origin:right center}
 .ns-menu{display:none!important}
 body.menu-open{overflow:hidden}
 .ns-ovb{-webkit-tap-highlight-color:transparent}
-</style><script>(function(){var B='2026-12-10-11';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(v){v=(v||'').trim();if(v&&v!==B&&location.search.indexOf('r=')<0){location.replace(location.pathname+'?r='+encodeURIComponent(v));}}).catch(function(){});}catch(e){}})();</script>
+</style><script>(function(){var B='2026-12-10-12';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(v){v=(v||'').trim();if(v&&v!==B&&location.search.indexOf('r=')<0){location.replace(location.pathname+'?r='+encodeURIComponent(v));}}).catch(function(){});}catch(e){}})();</script>
 <style id="springcss">
 /* spring menu: SVG lines that bend, settle and can become a hand-drawn strike on the current page */
 .ns-ovl,.ovl{gap:clamp(18px,3.4vh,30px)}
-.ns-ovh,.ovh{position:relative;display:block;border:0;background:none;color:#5eead4;font-family:inherit;font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;line-height:1.2;padding:0 2px 12px;margin:0 0 clamp(6px,1.4vh,14px);cursor:pointer;opacity:0;transition:opacity .3s ease}
+.ns-ovh,.ovh{position:relative;display:block;border:0;background:none;color:#e8eef2;font-family:inherit;font-size:clamp(30px,9.4vw,44px);font-weight:500;letter-spacing:.01em;text-transform:none;line-height:1.1;padding:0 8px 16px;margin:0;cursor:pointer;opacity:0;transform:translateY(10px);transition:opacity .42s ease,transform .62s cubic-bezier(.3,1.55,.5,1),color .2s ease}
 .ns-ovl.is-open .ns-ovh,.ovl.is-open .ovh{opacity:1}
 .ns-ovh span,.ovh span{transition:color .3s ease}
 .ns-ovh.is-active span,.ovh.is-active span{color:#7c8c93}
@@ -203,7 +203,7 @@ body.menu-open{overflow:hidden}
   .tm{font-size:17px}
   .foot{font-size:12px}
   .ns-ovl,.ovl{align-items:flex-start;padding-left:7vw;padding-right:7vw}
-  .ns-ovh,.ovh{font-size:14px}
+  .ns-ovh,.ovh{font-size:clamp(38px,4.6vw,60px)}
   .ns-ovb,.ovb{font-size:clamp(38px,4.6vw,60px);justify-content:flex-start}
 }
 </style>
@@ -257,7 +257,7 @@ function todayKey(){const k=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Ca
 let day=todayKey(),dir=1,mode='dep';
 const app=document.getElementById('app');
 app.innerHTML=`<div class="ns-root"><div class="ns-glow"></div><div class="ns-wrap">
-<div class="ns-eyebrow"><span class="ns-teal">NILE AIR</span><span id="ebsub">CAIRO INTERNATIONAL</span><button class="ns-lang" id="lang" type="button">عربي</button><button class="ns-burger" id="burger" type="button" aria-label="Menu"><i></i><i></i><i></i></button></div><div class="ns-menu" id="menu"><button class="ns-mi" id="misearch" type="button"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><span id="m1">Flight Search</span></button><button class="ns-mi" id="mihist" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="m2">History</span></button></div><div class="ns-scrim" id="scrim"></div><div class="ns-ovl" id="ovl"><button class="ns-ovh" id="ovh" type="button"><span id="ovt0">Flights</span><svg class="ns-ovhwave" aria-hidden="true"><path d="M0 0"/></svg></button><button class="ns-ovb" id="ov1" type="button"><span id="ovt1">Flight Search</span><svg class="ns-ovline" aria-hidden="true"><path d="M0 6 Q0 6 0 6"/></svg></button><button class="ns-ovb" id="ov2" type="button"><span id="ovt2">History</span><svg class="ns-ovline" aria-hidden="true"><path d="M0 6 Q0 6 0 6"/></svg></button></div>
+<div class="ns-eyebrow"><span class="ns-teal">NILE AIR</span><span id="ebsub">CAIRO INTERNATIONAL</span><button class="ns-lang" id="lang" type="button">عربي</button><button class="ns-burger" id="burger" type="button" aria-label="Menu"><i></i><i></i><i></i></button></div><div class="ns-menu" id="menu"><button class="ns-mi" id="misearch" type="button"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><span id="m1">Flight Search</span></button><button class="ns-mi" id="mihist" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="m2">History</span></button></div><div class="ns-scrim" id="scrim"></div><div class="ns-ovl" id="ovl"><button class="ns-ovh" id="ovh" type="button"><span id="ovt0">Flights</span><svg class="ns-ovline" aria-hidden="true"><path d="M0 6 Q0 6 0 6"/></svg></button><button class="ns-ovb" id="ov1" type="button"><span id="ovt1">Flight Search</span><svg class="ns-ovline" aria-hidden="true"><path d="M0 6 Q0 6 0 6"/></svg></button><button class="ns-ovb" id="ov2" type="button"><span id="ovt2">History</span><svg class="ns-ovline" aria-hidden="true"><path d="M0 6 Q0 6 0 6"/></svg></button></div>
 <div class="ns-seg" id="seg" role="tablist"><span class="ns-seg-ind" id="segind"></span><button type="button" class="ns-segbtn is-on" data-m="dep" role="tab"><span id="seg1">Departures</span></button><button type="button" class="ns-segbtn" data-m="arr" role="tab"><span id="seg2">Arrivals</span></button></div><div class="ns-backrow" id="backrow" style="display:none"><button class="ns-backbtn" id="backbtn" type="button"><b>&#8249;</b><span id="backlbl">Back</span></button></div>
 <div class="ns-months" id="months"></div>
 <h1 class="ns-title" id="ttl">Departures</h1><div class="ns-days" id="days"></div>
@@ -484,19 +484,19 @@ if(location.hash==='#hist'){mode='hist';histShown=false;render();syncSeg()}
    const sp=HEAD.querySelector('span'),sv=HEAD.querySelector('svg');
    if(!sp||!sv)return;
    const w=sv.clientWidth||120,h=sv.clientHeight||16;
-   const y=h*0.52,a=3.1;
+   const y=h*0.52,a=4.2;
    sv.querySelector('path').setAttribute('d',
      'M2 '+y.toFixed(1)+' C'+(w*0.18).toFixed(1)+' '+(y-a*2).toFixed(1)+' '+(w*0.3).toFixed(1)+' '+(y+a*2).toFixed(1)+' '+(w*0.46).toFixed(1)+' '+y.toFixed(1)
      +' C'+(w*0.62).toFixed(1)+' '+(y-a*2).toFixed(1)+' '+(w*0.8).toFixed(1)+' '+(y+a*2).toFixed(1)+' '+(w-2).toFixed(1)+' '+(y-a*0.6).toFixed(1));
  }
  function setActive(){
    const act=(typeof window.ovActive==='function')?window.ovActive():null;
-   if(HEAD){const on=(act==='h');HEAD.classList.toggle('is-active',on);if(on)headWave();}
+   const keys=['h','i1','i2'];
+   if(HEAD){const on=(act==='h');HEAD.classList.toggle('is-active',on);}
    L.forEach(function(l){
-     const key='i'+(l.i+1);
-     const on=(act===key);
+     const on=(act===keys[l.i]);
      l.active=on;
-     const btn=l.svg.closest('.ns-ovb,.ovb');
+     const btn=l.svg.closest('.ns-ovb,.ovb,.ns-ovh,.ovh');
      if(btn)btn.classList.toggle('is-active',on);
    });
  }
@@ -511,7 +511,7 @@ if(location.hash==='#hist'){mode='hist';histShown=false;render();syncSeg()}
      const g=geo(l),p=barPoint(l,g),w=Math.max(6,p.w);
      let targetY=MID,strike=null;
      if(l.active){
-       const sp=l.svg.closest('.ns-ovb,.ovb').querySelector('span');
+       const sp=l.svg.closest('.ns-ovb,.ovb,.ns-ovh,.ovh').querySelector('span');
        const sr=sp.getBoundingClientRect();
        strike=(sr.top-g.top+sr.height*0.52);
        targetY=strike;
@@ -534,7 +534,7 @@ if(location.hash==='#hist'){mode='hist';histShown=false;render();syncSeg()}
    OVL.classList.remove('is-open');
    document.body.classList.remove('menu-open');
    if(HEAD)HEAD.classList.remove('is-active');
-   L.forEach(function(l){const b=l.svg.closest('.ns-ovb,.ovb');if(b)b.classList.remove('is-active');});
+   L.forEach(function(l){const b=l.svg.closest('.ns-ovb,.ovb,.ns-ovh,.ovh');if(b)b.classList.remove('is-active');});
    X.r1.t=0;X.r2.t=0;X.s.t=.5;X.o.t=0;
    L.forEach(function(l){
      const g=geo(l),p=barPoint(l,g),w=Math.max(6,p.w);

@@ -61,12 +61,12 @@ html, body, #app { margin: 0; min-height: 100%; background-color: #05070a; }
 
 .ns-eyebrow{align-items:center;position:relative}
 .ns-burger{position:relative;margin-left:auto;width:40px;height:40px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:5px;border:0;background:transparent;cursor:pointer;padding:0}
-.ns-burger i{display:block;height:2px;border-radius:2px;background:#5eead4;opacity:1;transition:opacity .28s ease .3s,width .3s cubic-bezier(.22,1.2,.36,1),background .3s}
+.ns-burger i{display:block;height:2px;border-radius:2px;background:#5eead4;opacity:1;transition:opacity .28s ease .3s,width .44s cubic-bezier(.34,1.6,.5,1),background .3s}
 body.menu-open .ns-burger i{opacity:0;transition:opacity .14s ease}
 body.menu-open .ns-burger{position:relative;z-index:70}
-.ns-burger::before,.ns-burger::after{content:'';position:absolute;right:0;top:50%;width:20px;height:2px;border-radius:2px;background:#5eead4;opacity:0;transform:translateY(-50%);transition:opacity .18s ease,transform .32s cubic-bezier(.22,1.2,.36,1)}
-body.menu-open .ns-burger::before{opacity:1;transform:translateY(-50%) rotate(45deg)}
-body.menu-open .ns-burger::after{opacity:1;transform:translateY(-50%) rotate(-45deg)}
+.ns-burger::before,.ns-burger::after{content:'';position:absolute;right:0;top:50%;width:20px;height:2px;border-radius:2px;background:#5eead4;opacity:0;transform:translateY(-50%) rotate(0deg) scale(.5);transition:opacity .18s ease,transform .58s cubic-bezier(.34,1.75,.5,1)}
+body.menu-open .ns-burger::before{opacity:1;transform:translateY(-50%) rotate(45deg) scale(1)}
+body.menu-open .ns-burger::after{opacity:1;transform:translateY(-50%) rotate(-45deg) scale(1)}
 .ns-burger i:nth-child(1){width:20px}
 .ns-burger i:nth-child(2){width:14px}
 .ns-burger i:nth-child(3){width:20px}
@@ -146,8 +146,8 @@ html[dir=rtl] .ns-sub,html[dir=rtl] .ns-foot,html[dir=rtl] .ns-hint{letter-spaci
 /* full-screen menu: words centred, burger lines morph into underlines */
 .ns-ovl{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(40px,8.4vh,70px);background:rgba(4,8,10,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .34s ease}
 .ns-ovl.is-open{opacity:1;pointer-events:auto}
-.ns-ovb{position:relative;display:block;border:0;background:none;color:#e8eef2;font-family:inherit;font-size:clamp(30px,9.4vw,44px);font-weight:500;letter-spacing:.01em;line-height:1.1;padding:0 8px 16px;cursor:pointer;opacity:0;transition:opacity .42s ease,color .2s ease}
-.ns-ovl.is-open .ns-ovb{opacity:1}
+.ns-ovb{position:relative;display:block;border:0;background:none;color:#e8eef2;font-family:inherit;font-size:clamp(30px,9.4vw,44px);font-weight:500;letter-spacing:.01em;line-height:1.1;padding:0 8px 16px;cursor:pointer;opacity:0;transform:translateY(10px);transition:opacity .42s ease,transform .62s cubic-bezier(.3,1.55,.5,1),color .2s ease}
+.ns-ovl.is-open .ns-ovb{opacity:1;transform:none}
 .ns-ovl.is-open .ns-ovb:nth-of-type(2){transition-delay:.07s}
 .ns-ovb:hover,.ns-ovb:active{color:#5eead4}
 .ns-ovline{position:absolute;bottom:0;left:8px;right:8px;width:auto;height:2px;border-radius:2px;background:#5eead4;transform-origin:left center;will-change:transform;opacity:0}
@@ -155,7 +155,7 @@ html[dir=rtl] .ns-ovline{transform-origin:right center}
 .ns-menu{display:none!important}
 body.menu-open{overflow:hidden}
 .ns-ovb{-webkit-tap-highlight-color:transparent}
-</style><script>(function(){var B='2026-12-10-7';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(v){v=(v||'').trim();if(v&&v!==B&&location.search.indexOf('r=')<0){location.replace(location.pathname+'?r='+encodeURIComponent(v));}}).catch(function(){});}catch(e){}})();</script>
+</style><script>(function(){var B='2026-12-10-8';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(v){v=(v||'').trim();if(v&&v!==B&&location.search.indexOf('r=')<0){location.replace(location.pathname+'?r='+encodeURIComponent(v));}}).catch(function(){});}catch(e){}})();</script>
 </head>
 <body><div id="app"></div>
 <script>
@@ -316,7 +316,7 @@ function openMenu(){
  ovl.classList.add('is-open');
  const lns=ovlines(),b0=bline(0),b1=bline(1),b2=bline(2);
  lns.forEach((ln,i)=>{ln.style.transition='none';ln.style.transform=closedT(ln,i?b1:b0);ln.style.opacity='1'});
- const go=()=>{if(!menuOpen)return;lns.forEach((ln,i)=>{ln.style.transition='transform .66s cubic-bezier(.24,.92,.26,1) '+(i*80)+'ms';ln.style.transform='none'})};
+ const go=()=>{if(!menuOpen)return;lns.forEach((ln,i)=>{ln.style.transition='transform .8s cubic-bezier(.32,1.5,.5,1) '+(i*90)+'ms';ln.style.transform='none'})};
  requestAnimationFrame(()=>requestAnimationFrame(go));
  setTimeout(go,70);
 }
@@ -324,7 +324,7 @@ function closeMenu(cb){
  if(!menuOpen){if(cb)cb();return}
  menuOpen=false;
  const lns=ovlines(),b0=bline(0),b1=bline(1),b2=bline(2);
- lns.forEach((ln,i)=>{ln.style.transition='transform .46s cubic-bezier(.3,.9,.28,1) '+((1-i)*45)+'ms';ln.style.transform=closedT(ln,i?b1:b0)});
+ lns.forEach((ln,i)=>{ln.style.transition='transform .58s cubic-bezier(.4,1.3,.5,1) '+((1-i)*50)+'ms';ln.style.transform=closedT(ln,i?b1:b0)});
  document.getElementById('ovl').classList.remove('is-open');
  document.body.classList.remove('menu-open');
  setTimeout(()=>{

@@ -12,12 +12,12 @@
 <link rel="manifest" href="manifest.webmanifest?v=3">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="icon" href="icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&family=Noto+Kufi+Arabic:wght@300;500;700&display=swap" rel="stylesheet">
 <style>:root{color-scheme:dark}
 html{background-color:#05070a}
 body{background-color:#05070a}
 html, body, #app { margin: 0; min-height: 100%; background-color: #05070a; }
-.ns-root { position: relative; min-height: 100vh; overflow: hidden; background-color: #05070a; color: #fff; font-family: Quicksand, 'Avenir Next', 'Segoe UI', system-ui, sans-serif; font-weight: 300; }
+.ns-root { position: relative; min-height: 100vh; overflow: hidden; background-color: #05070a; color: #fff; font-family: Quicksand, 'Noto Kufi Arabic', 'Avenir Next', 'Segoe UI', system-ui, sans-serif; font-weight: 300; }
 .ns-glow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(70% 38% at 15% 0%, rgba(30,70,110,.55), transparent 70%), radial-gradient(60% 30% at 100% 100%, rgba(50,40,110,.35), transparent 70%); }
 .ns-wrap { position: relative; max-width: 720px; margin: 0 auto; padding: 22px 16px 28px; }
 .ns-eyebrow { display: flex; gap: 14px; font-size: 11px; letter-spacing: .2em; color: #5f6b78; font-weight: 500; }
@@ -125,7 +125,19 @@ body.menu-open .ns-scrim{opacity:1}
 #hist .ns-item{animation:ns-sin .46s cubic-bezier(.2,.8,.2,1) both}
 @keyframes ns-sin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){.ns-acc,.ns-item{transition:none}#hist .ns-item{animation:none}}
-</style><script>(function(){var B='2026-12-10-1';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(v){v=(v||'').trim();if(v&&v!==B&&location.search.indexOf('r=')<0){location.replace(location.pathname+'?r='+encodeURIComponent(v));}}).catch(function(){});}catch(e){}})();</script>
+.ns-lang{margin-inline-start:auto;border:1px solid #1c2530;background:rgba(255,255,255,.03);color:#cfd7df;font-family:inherit;font-size:12px;font-weight:500;letter-spacing:.06em;padding:6px 11px;border-radius:9px;cursor:pointer}
+.ns-lang:hover{border-color:rgba(94,234,212,.45);color:#5eead4}
+.ns-eyebrow .ns-burger{margin-inline-start:0}
+html[dir=rtl] *{letter-spacing:0!important}
+html[dir=rtl] .ns-mi{text-align:right}
+html[dir=rtl] .ns-menu{right:auto;left:16px;transform-origin:top left}
+html[dir=rtl] .ns-seg-ind{left:auto;right:4px}
+html[dir=rtl] .ns-backbtn b{display:inline-block;transform:scaleX(-1)}
+html[dir=rtl] .ns-chev{transform:scaleX(-1)}
+html[dir=rtl] .ns-navchev{transform:scaleX(-1)}
+html[dir=rtl] .ns-time,html[dir=rtl] .ns-code,html[dir=rtl] .ns-fn,html[dir=rtl] .ns-reg{unicode-bidi:isolate}
+html[dir=rtl] .ns-sub,html[dir=rtl] .ns-foot,html[dir=rtl] .ns-hint{letter-spacing:0}
+</style><script>(function(){var B='2026-12-10-2';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(v){v=(v||'').trim();if(v&&v!==B&&location.search.indexOf('r=')<0){location.replace(location.pathname+'?r='+encodeURIComponent(v));}}).catch(function(){});}catch(e){}})();</script>
 </head>
 <body><div id="app"></div>
 <script>
@@ -138,13 +150,43 @@ const DAYS=[...new Set([...Object.keys(SCHEDULE),...Object.keys(ARRIVALS)])].sor
 const MONTHS=[...new Set(DAYS.map(k=>k.slice(0,7)))];
 const MNAME=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-function parts(k){const [y,m,d]=k.split('-').map(Number);const dt=new Date(Date.UTC(y,m-1,d));return{y,d,wd:WD[dt.getUTCDay()],mon:MON[m-1]}}
+const WD_AR=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'],WD_F_AR=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],MON_AR=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const NAMES_AR={AAN:'العين',AHB:'أبها',AJF:'الجوف',AQI:'القيصومة',ARN:'ستوكهولم',ASW:'أسوان',BCN:'برشلونة',BGW:'بغداد',BGY:'ميلانو',DMM:'الدمام',ELQ:'القصيم',HAS:'حائل',HRG:'الغردقة',JED:'جدة',KWI:'الكويت',LXR:'الأقصر',MAD:'مدريد',RAE:'عرعر',RUH:'الرياض',SHJ:'الشارقة',SAW:'إسطنبول',SSH:'شرم الشيخ',TIF:'الطائف',TUU:'تبوك'};
+const EN2AR={'January':'يناير','February':'فبراير','March':'مارس','April':'أبريل','May':'مايو','June':'يونيو','July':'يوليو','August':'أغسطس','September':'سبتمبر','October':'أكتوبر','November':'نوفمبر','December':'ديسمبر','Jan':'يناير','Feb':'فبراير','Mar':'مارس','Apr':'أبريل','Jun':'يونيو','Jul':'يوليو','Aug':'أغسطس','Sep':'سبتمبر','Oct':'أكتوبر','Nov':'نوفمبر','Dec':'ديسمبر'};
+let lang=(()=>{try{const s=localStorage.getItem('nilelang');return s==='ar'?'ar':'en'}catch(e){return 'en'}})();
+const T={
+ en:{eb:'CAIRO INTERNATIONAL',m1:'Flight Search',m2:'History',dep:'Departures',arr:'Arrivals',hist:'History',back:'Back',
+  footDep:'Cairo (CAI) departures only · Nile Air ',footArr:'Cairo (CAI) arrivals only · Nile Air ',
+  footHist:'Every Nile Air schedule version received, newest first',onpage:'ON PAGE',recv:'Received ',tapv:'Tap a version to open it',
+  lang:'عربي',utc:'all times UTC'},
+ ar:{eb:'مطار القاهرة الدولي',m1:'بحث الرحلات',m2:'السجل',dep:'المغادرات',arr:'الوصول',hist:'السجل',back:'رجوع',
+  footDep:'القاهرة (CAI) مغادرة فقط · نايل إير ',footArr:'القاهرة (CAI) وصول فقط · نايل إير ',
+  footHist:'كل نسخ جدول نايل إير اللي وصلت، الأحدث الأول',onpage:'المعروضة',recv:'وصلت ',tapv:'دوس على نسخة تفتحها',
+  lang:'English',utc:'كل المواعيد UTC'}
+};
+function L(k){return T[lang][k]}
+function cname(c){return (lang==='ar'&&NAMES_AR[c])||NAMES[c]||c}
+function arMonths(x){return lang==='ar'?String(x).replace(/\b(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g,m=>EN2AR[m]||m):String(x)}
+function arTz(x){return lang==='ar'?String(x).replace(/Cairo time/,'بتوقيت القاهرة'):String(x)}
+function flightsWord(n){return lang==='ar'?(n===1?'رحلة واحدة':n===2?'رحلتان':n<=10?n+' رحلات':n+' رحلة'):(n+' flight'+(n===1?'':'s'))}
+function subLine(p,f){return (lang==='ar'?WD_F_AR[p.idx]:p.wd)+' '+String(p.d).padStart(2,'0')+' '+p.mon+' '+p.y+' · '+flightsWord(f.length)+' · '+L('utc')}
+function applyLang(){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ const g=i=>document.getElementById(i);
+ const map={ebsub:L('eb'),m1:L('m1'),m2:L('m2'),seg1:L('dep'),seg2:L('arr'),backlbl:L('back')};
+ Object.keys(map).forEach(k=>{const e=g(k);if(e)e.textContent=map[k]});
+ g('lang').textContent=L('lang');
+ monthsEl.querySelectorAll('.ns-mon').forEach(b=>b.textContent=lang==='ar'?MON_AR[+b.dataset.m.slice(5)-1]:MNAME[+b.dataset.m.slice(5)-1]);
+ histShown=false;
+ render();syncSeg();
+}
+function parts(k){const [y,m,d]=k.split('-').map(Number);const dt=new Date(Date.UTC(y,m-1,d));const i=dt.getUTCDay();return{y,d,idx:i,wd:lang==='ar'?WD_AR[i]:WD[i],mon:lang==='ar'?MON_AR[m-1]:MON[m-1]}}
 function todayKey(){const k=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());if(DAYS.includes(k))return k;const t=Date.parse(k+'T00:00:00Z');let best=DAYS[0],bd=Infinity;DAYS.forEach(x=>{const d=Math.abs(Date.parse(x+'T00:00:00Z')-t);if(d<bd){bd=d;best=x}});return best}
 let day=todayKey(),dir=1,mode='dep';
 const app=document.getElementById('app');
 app.innerHTML=`<div class="ns-root"><div class="ns-glow"></div><div class="ns-wrap">
-<div class="ns-eyebrow"><span class="ns-teal">NILE AIR</span><span>CAIRO INTERNATIONAL</span><button class="ns-burger" id="burger" type="button" aria-label="Menu"><i></i><i></i><i></i></button></div><div class="ns-menu" id="menu"><button class="ns-mi" id="misearch" type="button"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>Flight Search</button><button class="ns-mi" id="mihist" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History</button></div><div class="ns-scrim" id="scrim"></div>
-<div class="ns-seg" id="seg" role="tablist"><span class="ns-seg-ind" id="segind"></span><button type="button" class="ns-segbtn is-on" data-m="dep" role="tab">Departures</button><button type="button" class="ns-segbtn" data-m="arr" role="tab">Arrivals</button></div><div class="ns-backrow" id="backrow" style="display:none"><button class="ns-backbtn" id="backbtn" type="button"><b>&#8249;</b>Back</button></div>
+<div class="ns-eyebrow"><span class="ns-teal">NILE AIR</span><span id="ebsub">CAIRO INTERNATIONAL</span><button class="ns-lang" id="lang" type="button">عربي</button><button class="ns-burger" id="burger" type="button" aria-label="Menu"><i></i><i></i><i></i></button></div><div class="ns-menu" id="menu"><button class="ns-mi" id="misearch" type="button"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><span id="m1">Flight Search</span></button><button class="ns-mi" id="mihist" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="m2">History</span></button></div><div class="ns-scrim" id="scrim"></div>
+<div class="ns-seg" id="seg" role="tablist"><span class="ns-seg-ind" id="segind"></span><button type="button" class="ns-segbtn is-on" data-m="dep" role="tab"><span id="seg1">Departures</span></button><button type="button" class="ns-segbtn" data-m="arr" role="tab"><span id="seg2">Arrivals</span></button></div><div class="ns-backrow" id="backrow" style="display:none"><button class="ns-backbtn" id="backbtn" type="button"><b>&#8249;</b><span id="backlbl">Back</span></button></div>
 <div class="ns-months" id="months"></div>
 <h1 class="ns-title" id="ttl">Departures</h1><div class="ns-days" id="days"></div>
 <div class="ns-sub" id="sub"></div><div class="ns-rule"></div><div id="list"></div>
@@ -163,11 +205,11 @@ function histHTML(){
  HIST.forEach((p,pi)=>p.versions.forEach((v,vi)=>flat.push({pi,vi,v,p})));
  const key=x=>x.pi+'-'+x.vi;
  let n=0;
- return HIST.map((p,pi)=>`<div class="ns-per">${p.p}</div><div class="ns-strips">`+p.versions.map((v,vi)=>{
+ return HIST.map((p,pi)=>`<div class="ns-per">${arMonths(p.p)}</div><div class="ns-strips">`+p.versions.map((v,vi)=>{
   const idx=flat.findIndex(x=>x.pi===pi&&x.vi===vi), newer=flat[idx-1], older=flat[idx+1];
   const d=(n++)*50;
-  return `<div class="ns-item" data-k="${pi}-${vi}" style="animation-delay:${d}ms"><button type="button" class="ns-strip" data-k="${pi}-${vi}"><span class="ns-sv">${v.v}${v.cur?'<span class="ns-cur">ON PAGE</span>':''}</span><span class="ns-sd">${stripDate(v.rcv)}<svg class="ns-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button><div class="ns-acc"><div class="ns-accin"><div class="ns-nav">${newer?`<button type="button" class="ns-navbtn" data-go="${key(newer)}" aria-label="Newer version ${newer.v.v}"><svg class="ns-navchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><b>${newer.v.v}</b></button>`:'<span></span>'}${older?`<button type="button" class="ns-navbtn" data-go="${key(older)}" aria-label="Older version ${older.v.v}"><b>${older.v.v}</b><svg class="ns-navchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`:'<span></span>'}</div><div class="ns-rc">Received ${v.rcv}</div><div class="ns-nt">${v.note}</div>${v.ch.length?'<ul class="ns-ch">'+v.ch.map(c=>'<li>'+c+'</li>').join('')+'</ul>':''}</div></div></div>`;
- }).join('')+`</div>`).join('')+`<div class="ns-hint">Tap a version to open it</div>`;
+  return `<div class="ns-item" data-k="${pi}-${vi}" style="animation-delay:${d}ms"><button type="button" class="ns-strip" data-k="${pi}-${vi}"><span class="ns-sv">${v.v}${v.cur?'<span class="ns-cur">'+L('onpage')+'</span>':''}</span><span class="ns-sd">${stripDate(arMonths(arTz(v.rcv)))}<svg class="ns-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button><div class="ns-acc"><div class="ns-accin"><div class="ns-nav">${newer?`<button type="button" class="ns-navbtn" data-go="${key(newer)}" aria-label="Newer version ${newer.v.v}"><svg class="ns-navchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><b>${newer.v.v}</b></button>`:'<span></span>'}${older?`<button type="button" class="ns-navbtn" data-go="${key(older)}" aria-label="Older version ${older.v.v}"><b>${older.v.v}</b><svg class="ns-navchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`:'<span></span>'}</div><div class="ns-rc">${L('recv')}${arMonths(arTz(v.rcv))}</div><div class="ns-nt">${v.note}</div>${v.ch.length?'<ul class="ns-ch">'+v.ch.map(c=>'<li>'+c+'</li>').join('')+'</ul>':''}</div></div></div>`;
+ }).join('')+`</div>`).join('')+`<div class="ns-hint">${L('tapv')}</div>`;
 }
 function accOpen(panel){
  const h=panel.firstElementChild.getBoundingClientRect().height;
@@ -207,8 +249,8 @@ function openHist(){
  h.innerHTML=histHTML();
  h.querySelectorAll('.ns-strip').forEach(b=>b.onclick=()=>toggleItem(b.parentElement));
  h.querySelectorAll('.ns-navbtn').forEach(b=>b.onclick=e=>{e.stopPropagation();openItem(h.querySelector('.ns-item[data-k="'+b.dataset.go+'"]'))});
- document.getElementById('ttl').textContent='History';
- document.getElementById('foot').textContent='Every Nile Air schedule version received, newest first';
+ document.getElementById('ttl').textContent=L('hist');
+ document.getElementById('foot').textContent=L('footHist');
  document.querySelectorAll('.ns-segbtn').forEach(b=>b.classList.toggle('is-on',false));
 }
 function render(){
@@ -222,21 +264,21 @@ function render(){
  monthsEl.querySelectorAll('.ns-mon').forEach(b=>b.classList.toggle('is-on',b.dataset.m===day.slice(0,7)));
  daysEl.querySelectorAll('.ns-day').forEach(b=>b.classList.toggle('is-on',b.dataset.k===day));
  const p=parts(day),f=(mode==='dep'?SCHEDULE:ARRIVALS)[day]||[];
- document.getElementById('ttl').textContent=mode==='dep'?'Departures':'Arrivals';
- document.getElementById('foot').textContent='Cairo (CAI) '+(mode==='dep'?'departures':'arrivals')+' only · Nile Air '+(VER[day.slice(0,7)]||'');
+ document.getElementById('ttl').textContent=mode==='dep'?L('dep'):L('arr');
+ document.getElementById('foot').textContent=(mode==='dep'?L('footDep'):L('footArr'))+arMonths(VER[day.slice(0,7)]||'');
  document.querySelectorAll('.ns-segbtn').forEach(b=>b.classList.toggle('is-on',b.dataset.m===mode));
- const sub=document.getElementById('sub');sub.textContent=`${p.wd} ${String(p.d).padStart(2,'0')} ${p.mon} ${p.y} · ${f.length} flight${f.length===1?'':'s'} · all times UTC`;
+ const sub=document.getElementById('sub');sub.textContent=`${subLine(p,f)}`;
  sub.style.animation='none';sub.offsetWidth;sub.style.animation='';
  const list=document.getElementById('list');
  list.className='ns-list '+(dir>0?'ns-fwd':'ns-back');
- list.innerHTML=f.map((r,i)=>`<div class="ns-row" style="animation-delay:${Math.min(i*28,420)}ms"><span class="ns-time">${r[0]}</span><span class="ns-code">${r[1]}</span><span class="ns-name">${NAMES[r[1]]||r[1]}</span><span class="ns-fn">${r[2]}</span><span class="ns-reg">${r[3]}</span></div>`).join('');
+ list.innerHTML=f.map((r,i)=>`<div class="ns-row" style="animation-delay:${Math.min(i*28,420)}ms"><span class="ns-time">${r[0]}</span><span class="ns-code">${r[1]}</span><span class="ns-name">${cname(r[1])}</span><span class="ns-fn">${r[2]}</span><span class="ns-reg">${r[3]}</span></div>`).join('');
 }
 function syncSeg(){
   const btns=[...document.querySelectorAll('.ns-segbtn')];
   const i=btns.findIndex(b=>b.dataset.m===mode);
   const ind=document.getElementById('segind');
   btns.forEach(b=>b.classList.toggle('is-on',b.dataset.m===mode));
-  ind.style.transform='translateX('+(i<0?0:i*100)+'%)';
+  ind.style.transform='translateX('+(i<0?0:(lang==='ar'?-i:i)*100)+'%)';
   ind.classList.remove('glide');void ind.offsetWidth;ind.classList.add('glide');
   document.getElementById('backrow').style.display=(mode==='hist')?'flex':'none';
   document.getElementById('seg').style.display=(mode==='hist')?'none':'flex';
@@ -245,8 +287,9 @@ document.querySelectorAll('.ns-segbtn').forEach(b=>b.onclick=()=>{if(b.dataset.m
 const menu=document.getElementById('menu');
 document.getElementById('burger').onclick=e=>{e.stopPropagation();menu.classList.toggle('is-open');document.body.classList.toggle('menu-open',menu.classList.contains('is-open'))};
 document.getElementById('misearch').onclick=()=>{location.href='search.html'};
+document.getElementById('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('nilelang',lang)}catch(e){}applyLang()};
 document.getElementById('mihist').onclick=()=>{menu.classList.remove('is-open');document.body.classList.remove('menu-open');mode='hist';histShown=false;window.scrollTo(0,0);render();syncSeg()};
 document.getElementById('backbtn').onclick=()=>{if(mode==='hist'&&closeOpenItem())return;mode='dep';histShown=false;render();syncSeg()};
 document.addEventListener('click',e=>{if(!menu.contains(e.target)){menu.classList.remove('is-open');document.body.classList.remove('menu-open')}});
-render();syncSeg();
+applyLang();
 </script></body></html>

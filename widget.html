@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ويدجت رحلات اليوم · Nile Air</title>
+<meta name="theme-color" content="#05070a">
+<meta name="robots" content="noindex,nofollow">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+:root{color-scheme:dark}
+html,body{margin:0;min-height:100%;background:#05070a}
+body{color:#e8eef2;font-family:Quicksand,'Noto Kufi Arabic','Avenir Next','Segoe UI',system-ui,sans-serif;font-weight:400;line-height:1.6}
+.wrap{max-width:680px;margin:0 auto;padding:34px 20px 70px}
+.eyebrow{font-size:12px;letter-spacing:.22em;color:#5eead4;font-weight:700}
+h1{font-size:26px;font-weight:600;margin:8px 0 6px;line-height:1.3}
+.lead{color:#9aa5b1;font-size:15px;margin:0 0 26px}
+ol{padding:0;margin:0 0 22px;list-style:none;counter-reset:s}
+ol li{counter-increment:s;position:relative;padding:12px 46px 12px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:15px}
+ol li:before{content:counter(s);position:absolute;right:0;top:11px;width:30px;height:30px;border-radius:50%;
+  background:rgba(94,234,212,.12);color:#5eead4;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+b{font-weight:600;color:#fff}
+.muted{color:#6b7785;font-size:13px}
+.bar{display:flex;gap:10px;align-items:center;margin:26px 0 10px}
+button{flex:1;min-height:52px;border:0;border-radius:14px;background:#5eead4;color:#04201c;font-family:inherit;
+  font-weight:700;font-size:16px;letter-spacing:.02em;cursor:pointer}
+button:active{transform:scale(.99)}
+button.ghost{flex:0 0 auto;padding:0 18px;background:transparent;border:1px solid #1c2530;color:#9aa5b1;font-weight:500;font-size:13px}
+pre{margin:0;padding:16px;border:1px solid #1c2530;border-radius:16px;background:#0b1418;color:#a5afba;
+  font-family:ui-monospace,Menlo,monospace;font-size:11.5px;line-height:1.55;max-height:340px;overflow:auto;white-space:pre;direction:ltr;text-align:left}
+a{color:#5eead4}
+.ok{color:#5eead4;font-size:13px;margin-top:8px;min-height:18px}
+</style></head><body><div class="wrap">
+<div class="eyebrow">NILE AIR</div>
+<h1>ويدجت رحلات اليوم</h1>
+<p class="lead">رحلات القاهرة النهاردة من جدول الكوميرشال، على الشاشة الرئيسية. بيتحدّث لوحده مع كل نسخة جديدة من الجدول.</p>
+<ol>
+<li>نزّل تطبيق <b>Scriptable</b> من App Store (مجاني).</li>
+<li>دوس <b>انسخ الكود</b> تحت.</li>
+<li>افتح Scriptable، دوس <b>+</b> فوق، الزق الكود، وبعدين دوس على اسم السكريبت فوق وغيّره لـ <b>Nile Air</b>.</li>
+<li>ارجع للشاشة الرئيسية، اضغط مطوّل في مكان فاضي، دوس <b>+</b> فوق، اختار <b>Scriptable</b>، اختار المقاس، وبعدين <b>Add Widget</b>.</li>
+<li>اضغط مطوّل على الودجت، دوس <b>Edit Widget</b>، وفي خانة <b>Script</b> اختار <b>Nile Air</b>.</li>
+</ol>
+<p class="muted">الأوقات UTC زي الموقع. الودجت بيوريك الرحلات الجاية، والرحلة الجاية عليها علامة تركواز. لو دُست عليه بيفتح الموقع.</p>
+<div class="bar"><button id="copy">انسخ الكود</button><button class="ghost" id="dl">تنزيل الملف</button></div>
+<div class="ok" id="ok"></div>
+<pre id="out">···</pre>
+</div>
+<script type="text/plain" id="code">// Nile Air · today's Cairo departures
+// Scriptable widget. Data: https://mohab-eg.github.io/nileair/widget.json
+// Rename this script "Nile Air", then add a Scriptable widget and pick it.
+
+const DATA_URL = "https://mohab-eg.github.io/nileair/widget.json"
+const SITE_URL = "https://mohab-eg.github.io/nileair/"
+const CACHE = "nileair-widget.json"
+
+const BG = "#05070a"
+const TEAL = "#5eead4"
+const TEXT = "#e8eef2"
+const DIM = "#9aa5b1"
+const FAINT = "#6b7785"
+
+const WD = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"]
+const MO = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
+
+async function loadData() {
+  const fm = FileManager.local()
+  const path = fm.joinPath(fm.documentsDirectory(), CACHE)
+  try {
+    const req = new Request(DATA_URL + "?t=" + Date.now())
+    req.timeoutInterval = 20
+    req.headers = { "Cache-Control": "no-cache" }
+    const data = await req.loadJSON()
+    if (!data || !data.days) throw new Error("bad payload")
+    fm.writeString(path, JSON.stringify(data))
+    return data
+  } catch (e) {
+    if (fm.fileExists(path)) {
+      try { return JSON.parse(fm.readString(path)) } catch (e2) {}
+    }
+    return null
+  }
+}
+
+function todayInCairo() {
+  const f = new DateFormatter()
+  f.dateFormat = "yyyy-MM-dd"
+  f.timeZone = "Africa/Cairo"
+  return f.string(new Date())
+}
+
+function drawCanvas(w, h) {
+  const ctx = new DrawContext()
+  ctx.size = new Size(w, h)
+  ctx.opaque = true
+  ctx.respectScreenScale = true
+  ctx.setFillColor(new Color(BG))
+  ctx.fill(new Rect(0, 0, w, h))
+  return ctx
+}
+
+function text(ctx, s, x, y, w, h, font, color, align) {
+  ctx.setFont(font)
+  ctx.setTextColor(new Color(color))
+  if (align === "right") ctx.setTextAlignedRight()
+  else if (align === "center") ctx.setTextAlignedCenter()
+  else ctx.setTextAlignedLeft()
+  ctx.drawTextInRect(s, new Rect(x, y, w, h))
+}
+
+function roundRect(ctx, x, y, w, h, r, color) {
+  const p = new Path()
+  p.addRoundedRect(new Rect(x, y, w, h), r, r)
+  ctx.addPath(p)
+  ctx.setFillColor(color)
+  ctx.fillPath()
+}
+
+function build(d, fam) {
+  const small = fam === "small"
+  const W = small ? 158 : 338
+  const H = fam === "large" ? 354 : 158
+  const pad = small ? 14 : 16
+  const right = W - pad
+
+  const ctx = drawCanvas(W, H)
+
+  const today = todayInCairo()
+  const [yy, mm, dd] = today.split("-").map(Number)
+  const day = d && d.days ? d.days[today] : null
+  const now = new Date()
+  const nowMin = now.getUTCHours() * 60 + now.getUTCMinutes()
+
+  const hd = WD[new Date(Date.UTC(yy, mm - 1, dd)).getUTCDay()] + " " + dd + " " + MO[mm - 1]
+  text(ctx, "NILE AIR", pad, small ? 10 : 11, 130, 14, Font.semiboldSystemFont(10.5), TEAL)
+  text(ctx, hd, pad, small ? 26 : 27, small ? W - pad * 2 : 150, 13,
+       Font.mediumSystemFont(small ? 10.5 : 11), DIM)
+
+  const count = day ? day.dep.length : 0
+  if (!small) {
+    const meta = day ? count + (count === 1 ? " FLIGHT" : " FLIGHTS") + "  ·  UTC" : "NO FLIGHTS"
+    text(ctx, meta, right - 170, 27, 170, 13, Font.regularSystemFont(10), FAINT, "right")
+  }
+
+  ctx.setFillColor(new Color(TEAL, 0.22))
+  ctx.fill(new Rect(pad, small ? 42 : 44, W - pad * 2, 1))
+
+  if (!d) {
+    text(ctx, "Can't reach the schedule", pad, small ? 60 : 64, W - pad * 2, 16, Font.mediumSystemFont(11), TEXT)
+    text(ctx, "Tap to open the site", pad, small ? 80 : 84, W - pad * 2, 14, Font.regularSystemFont(9.5), FAINT)
+    return ctx.getImage()
+  }
+  if (!day) {
+    const last = Object.keys(d.days).sort().pop()
+    text(ctx, "No flights today", pad, small ? 60 : 64, W - pad * 2, 16, Font.mediumSystemFont(11), TEXT)
+    text(ctx, "Schedule runs to " + last, pad, small ? 80 : 84, W - pad * 2, 14, Font.regularSystemFont(9.5), FAINT)
+    return ctx.getImage()
+  }
+
+  const top = small ? 52 : 50
+  const bottom = small ? 24 : 12
+  const maxRows = small ? 3 : fam === "large" ? 15 : 5
+  const rows = Math.min(count, maxRows)
+
+  let next = -1
+  for (let i = 0; i < count; i++) {
+    const m = Number(day.dep[i][0].slice(0, 2)) * 60 + Number(day.dep[i][0].slice(3))
+    if (m >= nowMin) { next = i; break }
+  }
+
+  let start = 0
+  if (count > rows) start = next >= 0 ? Math.max(0, Math.min(next - 1, count - rows)) : count - rows
+  const remaining = count - (start + rows)
+  const avail = H - top - bottom - (remaining > 0 && !small ? 13 : 0)
+  const rowH = Math.min(22, avail / Math.max(rows, 1))
+  const blockH = rowH * rows
+
+  for (let i = 0; i < rows; i++) {
+    const f = day.dep[start + i]
+    const y = top + i * rowH
+    const cy = y + (rowH - 14) / 2
+    const isNext = start + i === next
+    const dim = next >= 0 && start + i < next ? FAINT : null
+    if (isNext) {
+      roundRect(ctx, pad - 6, y + 1, W - pad * 2 + 12, rowH - 2, 6, new Color(TEAL, 0.09))
+      ctx.setFillColor(new Color(TEAL, 0.85))
+      ctx.fill(new Rect(pad - 6, y + 4, 2, rowH - 8))
+    }
+    const nm = d.names[f[1]] || f[1]
+    if (small) {
+      text(ctx, f[0], pad, cy, 34, 14, Font.mediumSystemFont(11.5), dim || TEAL)
+      text(ctx, f[1], pad + 36, cy, 32, 14, Font.regularSystemFont(11.5), dim || TEXT)
+      text(ctx, nm, pad + 70, cy, W - pad - (pad + 70), 14, Font.lightSystemFont(11.5), dim || DIM)
+    } else {
+      const rw = 104
+      text(ctx, f[0], pad, cy, 34, 14, Font.mediumSystemFont(11.5), dim || TEAL)
+      text(ctx, f[1], pad + 38, cy, 34, 14, Font.regularSystemFont(11.5), dim || TEXT)
+      text(ctx, nm, pad + 76, cy, right - rw - (pad + 76) - 8, 14, Font.lightSystemFont(11.5), dim || DIM)
+      text(ctx, f[2] + " · " + f[3], right - rw, cy, rw, 14, Font.lightSystemFont(11.5), dim || TEXT, "right")
+    }
+  }
+
+  if (remaining > 0 && !small) {
+    text(ctx, "+" + remaining + " more today", pad, top + blockH + 2, W - pad * 2, 12,
+         Font.regularSystemFont(9.5), FAINT, "right")
+  }
+  if (small) {
+    text(ctx, count + " flights · UTC", pad, H - 22, W - pad * 2, 12, Font.regularSystemFont(9), FAINT)
+  }
+
+  return ctx.getImage()
+}
+
+async function main() {
+  const data = await loadData()
+  const fam = config.widgetFamily || "medium"
+  const w = new ListWidget()
+  w.backgroundColor = new Color(BG)
+  w.setPadding(0, 0, 0, 0)
+  w.url = SITE_URL
+  w.backgroundImage = build(data, fam)
+  w.refreshAfterDate = new Date(Date.now() + 30 * 60 * 1000)
+
+  if (!config.runsInWidget) {
+    if (fam === "small") await w.presentSmall()
+    else if (fam === "large") await w.presentLarge()
+    else await w.presentMedium()
+  }
+  Script.setWidget(w)
+  Script.complete()
+}
+
+main().catch(e => {
+  const w = new ListWidget()
+  w.backgroundColor = new Color(BG)
+  w.addText("Nile Air widget error: " + e.message)
+  Script.setWidget(w)
+  Script.complete()
+})
+</script>
+<script>
+(function(){
+  var code = document.getElementById('code').textContent.replace(/^\n/,'');
+  document.getElementById('out').textContent = code;
+  var ok = document.getElementById('ok');
+  function flash(t){ ok.textContent = t; setTimeout(function(){ ok.textContent=''; }, 2500); }
+  document.getElementById('copy').addEventListener('click', function(){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(function(){ flash('اتنسخ. افتح Scriptable والزقه.'); },
+        function(){ legacy(); });
+    } else { legacy(); }
+    function legacy(){
+      var ta = document.createElement('textarea');
+      ta.value = code; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); flash('اتنسخ. افتح Scriptable والزقه.'); }
+      catch(e){ flash('مش عارف أنسخ لوحده، اختار الكود بإيدك.'); }
+      document.body.removeChild(ta);
+    }
+  });
+  document.getElementById('dl').addEventListener('click', function(){
+    var b = new Blob([code], {type:'text/javascript'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(b); a.download = 'nileair-widget.js';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  });
+})();
+</script>
+</body></html>

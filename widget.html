@@ -148,7 +148,7 @@ function build(d, fam) {
     text(ctx, "Tap to open the site", pad, small ? 80 : 84, W - pad * 2, 14, Font.regularSystemFont(9.5), FAINT)
     return ctx.getImage()
   }
-  if (!day) {
+  if (!day || !day.dep || day.dep.length === 0) {
     const last = Object.keys(d.days).sort().pop()
     text(ctx, "No flights today", pad, small ? 60 : 64, W - pad * 2, 16, Font.mediumSystemFont(11), TEXT)
     text(ctx, "Schedule runs to " + last, pad, small ? 80 : 84, W - pad * 2, 14, Font.regularSystemFont(9.5), FAINT)
@@ -156,7 +156,7 @@ function build(d, fam) {
   }
 
   const top = small ? 52 : 50
-  const bottom = small ? 24 : 12
+  const bottom = small ? 24 : fam === "large" ? 20 : 12
   const maxRows = small ? 3 : fam === "large" ? 15 : 5
   const rows = Math.min(count, maxRows)
 
